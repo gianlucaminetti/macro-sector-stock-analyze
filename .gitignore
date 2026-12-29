@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_tmp_*/
+test-tmp/
+desktop.ini
+.coverage
+htmlcov/
+data/*.db
+data/*.db-*
+data/ibkr_watchlist.json
+data/etf_scouting_cache/
+logs/*.log
+exports/

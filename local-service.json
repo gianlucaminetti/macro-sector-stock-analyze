@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "service_id": "macro-sector-stock-analyzer",
+  "display_name": "Macro Sector & Stock Analyzer",
+  "service_type": "local_python",
+  "working_directory": ".",
+  "python_candidates": [".venv\\Scripts\\python.exe"],
+  "entrypoint": {"type": "module", "value": "app"},
+  "host": "127.0.0.1",
+  "port": 18106,
+  "health_path": "/api/service-health",
+  "startup_timeout_seconds": 45
+}

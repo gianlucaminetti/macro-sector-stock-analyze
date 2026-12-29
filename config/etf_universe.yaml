@@ -1,0 +1,1522 @@
+# Universo ampio e non pre-filtrato di ETF UCITS azionari (Europa, USA, Mondo).
+# Include intenzionalmente fondi con strategie, coperture, TER, domicili, repliche
+# e storie differenti, così che sia Gate 1 a filtrare in modo trasparente e auditabile.
+# Ogni metadato riporta fonte, data (as_of) e livello di confidenza.
+
+metadata_defaults:
+  source: "Schede ufficiali emittenti (iShares, SPDR, Vanguard, Fidelity, WisdomTree, VanEck, Xtrackers, UBS, Amundi)"
+  as_of: "2026-11-30"
+  aum_currency: "EUR"
+
+etfs:
+  # --- USA & EUROPA DIVIDEND (EUR HEDGED / EUROZONA) ---
+  - isin: "IE00B979GK47"
+    name: "SPDR S&P US Dividend Aristocrats EUR Hdg UCITS ETF (Dist)"
+    issuer: "State Street SPDR"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "USA"
+    currency_hedged_eur: true
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 380.0
+    ter_pct: 0.40
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["SPPD.DE"]
+    inception_date: "2019-06-03"
+    benchmark_name: "S&P High Yield Dividend Aristocrats EUR Hedged Index"
+    tracking_difference_pct: null
+    source_url: "https://www.ssga.com/it/it/individual/etfs/funds/spdr-sp-us-dividend-aristocrats-eur-hedged-ucits-etf-dist-sppd-gy"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Industriali": 0.19
+      "Consumi difensivi": 0.17
+      "Utilities": 0.15
+      "Finanziari": 0.13
+      "Materiali": 0.10
+      "Salute": 0.09
+      "Tecnologia": 0.06
+      "Immobiliare": 0.06
+      "Altro": 0.05
+    top_holdings:
+      "CVX": 0.025
+      "JNJ": 0.022
+      "PG": 0.021
+      "KO": 0.020
+      "PEP": 0.019
+      "MMM": 0.018
+      "CAT": 0.018
+      "XOM": 0.018
+      "ABBV": 0.017
+      "ED": 0.016
+
+  - isin: "IE00B5M1WJ87"
+    name: "SPDR S&P Euro Dividend Aristocrats UCITS ETF (Dist)"
+    issuer: "State Street SPDR"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: true
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 1450.0
+    ter_pct: 0.30
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["SPYW.DE", "EUDV.MI"]
+    inception_date: "2012-02-28"
+    benchmark_name: "S&P Euro High Yield Dividend Aristocrats Index"
+    tracking_difference_pct: 0.15
+    source_url: "https://www.ssga.com/it/it/individual/etfs/funds/spdr-sp-euro-dividend-aristocrats-ucits-etf-dist-spyw-gy"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Finanziari": 0.25
+      "Industriali": 0.18
+      "Utilities": 0.15
+      "Comunicazioni": 0.10
+      "Materiali": 0.09
+      "Consumi ciclici": 0.08
+      "Salute": 0.07
+      "Altro": 0.08
+    top_holdings:
+      "ALV.DE": 0.045
+      "SAN.PA": 0.042
+      "MUV2.DE": 0.039
+      "ENEL.MI": 0.038
+      "TTE.PA": 0.036
+      "DTE.DE": 0.035
+      "BNP.PA": 0.032
+      "AXA.PA": 0.030
+
+  - isin: "IE00B0M62S72"
+    name: "iShares EURO Dividend UCITS ETF EUR (Dist)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: true
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 890.0
+    ter_pct: 0.40
+    replication: "physical"
+    exchanges: ["Borsa Italiana", "Xetra"]
+    yahoo_tickers: ["IDVY.MI"]
+    inception_date: "2005-10-28"
+    benchmark_name: "EURO STOXX Select Dividend 30 Index"
+    tracking_difference_pct: 0.05
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/251787/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Finanziari": 0.34
+      "Utilities": 0.16
+      "Industriali": 0.12
+      "Consumi ciclici": 0.11
+      "Comunicazioni": 0.09
+      "Energia": 0.08
+      "Altro": 0.10
+    top_holdings:
+      "ISP.MI": 0.048
+      "INGA.AS": 0.046
+      "ALV.DE": 0.043
+      "ENEL.MI": 0.041
+      "BNP.PA": 0.039
+      "TTE.PA": 0.037
+      "AXA.PA": 0.036
+      "MBG.DE": 0.034
+
+  - isin: "DE0002635299"
+    name: "iShares STOXX Europe Select Dividend 30 UCITS ETF (DE) (Dist)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Germany"
+    aum_eur_m: 620.0
+    ter_pct: 0.31
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["EXSH.DE"]
+    inception_date: "2005-05-03"
+    benchmark_name: "STOXX Europe Select Dividend 30 Index"
+    tracking_difference_pct: -0.05
+    source_url: "https://www.ishares.com/de/privatanleger/de/produkte/251920/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Finanziari": 0.32
+      "Utilities": 0.14
+      "Comunicazioni": 0.11
+      "Consumi difensivi": 0.10
+      "Industriali": 0.10
+      "Energia": 0.09
+      "Altro": 0.14
+    top_holdings:
+      "HSBA.L": 0.045
+      "BATS.L": 0.042
+      "RIO.L": 0.038
+      "ALV.DE": 0.036
+      "LGEN.L": 0.035
+      "ZURN.SW": 0.034
+
+  - isin: "DE0002635281"
+    name: "iShares EURO STOXX Select Dividend 30 UCITS ETF (DE) (Dist)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: true
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Germany"
+    aum_eur_m: 740.0
+    ter_pct: 0.31
+    replication: "physical"
+    exchanges: ["Xetra"]
+    yahoo_tickers: ["EXSG.DE"]
+    inception_date: "2005-05-03"
+    pac_group: "ishares-euro-stoxx-select-dividend"
+    benchmark_name: "EURO STOXX Select Dividend 30 Index"
+    tracking_difference_pct: 0.02
+    source_url: "https://www.ishares.com/de/privatanleger/de/produkte/251788/ishares-euro-stoxx-select-dividend-30-ucits-etf-de"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Finanziari": 0.34
+      "Utilities": 0.16
+      "Industriali": 0.12
+      "Consumi ciclici": 0.11
+      "Comunicazioni": 0.09
+      "Energia": 0.08
+      "Altro": 0.10
+    top_holdings:
+      "ISP.MI": 0.048
+      "INGA.AS": 0.046
+      "ALV.DE": 0.043
+      "ENEL.MI": 0.041
+      "BNP.PA": 0.039
+      "TTE.PA": 0.037
+
+  - isin: "DE000A2QP380"
+    name: "iShares EURO STOXX Select Dividend 30 UCITS ETF (DE) EUR (Acc)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: true
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Germany"
+    aum_eur_m: 135.0
+    ter_pct: 0.31
+    replication: "physical"
+    exchanges: ["Euronext Amsterdam"]
+    yahoo_tickers: ["IDVA.AS"]
+    inception_date: "2021-12-03"
+    pac_group: "ishares-euro-stoxx-select-dividend"
+    benchmark_name: "EURO STOXX Select Dividend 30 Index"
+    tracking_difference_pct: null
+    source_url: "https://www.ishares.com/de/privatanleger/de/produkte/325271/ishares-euro-stoxx-select-dividend-30-ucits-etf-de"
+    as_of: "2026-11-30"
+    confidence: "media"
+    sector_weights:
+      "Finanziari": 0.34
+      "Utilities": 0.16
+      "Industriali": 0.12
+      "Consumi ciclici": 0.11
+      "Comunicazioni": 0.09
+      "Energia": 0.08
+      "Altro": 0.10
+    top_holdings:
+      "ISP.MI": 0.048
+      "INGA.AS": 0.046
+      "ALV.DE": 0.043
+      "ENEL.MI": 0.041
+
+  - isin: "IE00BM9TV208"
+    name: "UBS (Irl) ETF plc - S&P Dividend Aristocrats ESG Elite UCITS ETF (hedged to EUR) A-dis"
+    issuer: "UBS Asset Management"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Mondo"
+    currency_hedged_eur: true
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 180.0
+    ter_pct: 0.35
+    replication: "physical"
+    exchanges: ["Borsa Italiana", "Xetra"]
+    yahoo_tickers: ["GLDVDE.MI"]
+    inception_date: "2021-09-15"
+    benchmark_name: "S&P Developed ESG Elite Dividend Aristocrats EUR Hedged Index"
+    tracking_difference_pct: null
+    source_url: "https://www.ubs.com/it/it/assetmanagement/funds/etf/ie00bm9tv208.html"
+    as_of: "2026-11-30"
+    confidence: "media"
+    sector_weights:
+      "Finanziari": 0.24
+      "Industriali": 0.17
+      "Consumi difensivi": 0.14
+      "Salute": 0.12
+      "Utilities": 0.11
+      "Tecnologia": 0.10
+      "Altro": 0.12
+    top_holdings: {}
+
+  - isin: "LU1812092168"
+    name: "Amundi STOXX Europe Select Dividend 30 UCITS ETF Dist"
+    issuer: "Amundi"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Luxembourg"
+    aum_eur_m: 260.0
+    ter_pct: 0.30
+    replication: "synthetic"
+    exchanges: ["Xetra", "Borsa Italiana", "Euronext Paris"]
+    yahoo_tickers: ["SELD.DE", "SEL.MI", "SEL.PA"]
+    inception_date: "2006-10-25"
+    benchmark_name: "STOXX Europe Select Dividend 30 Net Return Index"
+    source_url: "https://www.amundietf.fr/fr/particuliers/produits/equity/amundi-stoxx-europe-select-dividend-30-ucits-etf-dist/lu1812092168"
+    as_of: "2026-11-30"
+    confidence: "alta"
+
+  - isin: "IE00BYYHSM20"
+    name: "iShares MSCI Europe Quality Dividend ESG UCITS ETF EUR (Dist)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 780.0
+    ter_pct: 0.28
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["QDVX.DE"]
+    inception_date: "2017-06-12"
+    benchmark_name: "MSCI Europe High Dividend Yield ESG Reduced Carbon Target Select Index"
+    tracking_difference_pct: 0.10
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/288149/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Finanziari": 0.22
+      "Salute": 0.18
+      "Industriali": 0.15
+      "Consumi difensivi": 0.14
+      "Tecnologia": 0.08
+      "Utilities": 0.08
+      "Materiali": 0.07
+      "Altro": 0.08
+    top_holdings:
+      "NOVN.SW": 0.032
+      "ROG.SW": 0.031
+      "NESN.SW": 0.030
+      "SIE.DE": 0.029
+      "ALV.DE": 0.028
+      "SU.PA": 0.026
+      "AZN.L": 0.025
+
+  # --- MONDO / USA DIVIDEND (UNHEDGED - PER VERIFICA FILTRO COPERTURA GATE 1 E ANALISI) ---
+  - isin: "IE00B8GKDB10"
+    name: "Vanguard FTSE All-World High Dividend Yield UCITS ETF (Dist)"
+    issuer: "Vanguard"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 5800.0
+    ter_pct: 0.29
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["VGWD.DE", "VHYL.MI"]
+    inception_date: "2013-05-21"
+    pac_group: "vanguard-ftse-all-world-high-dividend-xetra"
+    benchmark_name: "FTSE All-World High Dividend Yield Index"
+    tracking_difference_pct: 0.04
+    source_url: "https://www.it.vanguard/professional/prodotti/etf/azionario/9506/ftse-all-world-high-dividend-yield-ucits-etf-usd-distributing"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Finanziari": 0.27
+      "Industriali": 0.13
+      "Consumi difensivi": 0.12
+      "Salute": 0.11
+      "Energia": 0.10
+      "Tecnologia": 0.09
+      "Utilities": 0.07
+      "Altro": 0.11
+    top_holdings:
+      "JPM": 0.024
+      "XOM": 0.021
+      "JNJ": 0.019
+      "PG": 0.018
+      "HD": 0.017
+      "ABBV": 0.016
+      "CVX": 0.014
+
+  - isin: "IE00BK5BR626"
+    name: "Vanguard FTSE All-World High Dividend Yield UCITS ETF (Acc)"
+    issuer: "Vanguard"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 1650.0
+    ter_pct: 0.29
+    replication: "physical"
+    exchanges: ["Borsa Italiana", "Xetra"]
+    yahoo_tickers: ["VGWE.DE", "VHYA.MI"]
+    inception_date: "2019-09-24"
+    pac_group: "vanguard-ftse-all-world-high-dividend-xetra"
+    benchmark_name: "FTSE All-World High Dividend Yield Index"
+    tracking_difference_pct: 0.04
+    source_url: "https://www.vanguard.co.uk/professional/product/etf/equity/9677/ftse-all-world-high-dividend-yield-ucits"
+    as_of: "2026-11-30"
+    confidence: "media"
+    sector_weights:
+      "Finanziari": 0.27
+      "Industriali": 0.13
+      "Consumi difensivi": 0.12
+      "Salute": 0.11
+      "Energia": 0.10
+      "Tecnologia": 0.09
+      "Utilities": 0.07
+      "Altro": 0.11
+    top_holdings:
+      "JPM": 0.024
+      "XOM": 0.021
+      "JNJ": 0.019
+      "PG": 0.018
+
+  - isin: "IE00BYXVGZ48"
+    name: "Fidelity Global Quality Income UCITS ETF (Dist)"
+    issuer: "Fidelity"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 1120.0
+    ter_pct: 0.40
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["FGEQ.DE"]
+    inception_date: "2017-03-27"
+    benchmark_name: "Fidelity Global Quality Income Index"
+    tracking_difference_pct: 0.12
+    source_url: "https://www.fidelity-italia.it/fondi/scheda-informativa/IE00BYXVGZ48"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Tecnologia": 0.24
+      "Finanziari": 0.16
+      "Salute": 0.13
+      "Industriali": 0.11
+      "Consumi ciclici": 0.10
+      "Consumi difensivi": 0.08
+      "Comunicazioni": 0.07
+      "Altro": 0.11
+    top_holdings:
+      "AAPL": 0.042
+      "MSFT": 0.040
+      "NVDA": 0.038
+      "PG": 0.018
+      "JNJ": 0.017
+      "AVGO": 0.016
+
+  - isin: "IE0003XJA0J9"
+    name: "Amundi Prime All Country World UCITS ETF Acc (WEBN)"
+    issuer: "Amundi"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 1800.0
+    ter_pct: 0.07
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["WEBN.DE"]
+    inception_date: "2024-06-05"
+    benchmark_name: "Solactive GBS Global Markets Large & Mid Cap Index"
+    tracking_difference_pct: null
+    source_url: "https://www.amundietf.it/it/privati/products/equity/amundi-prime-all-country-world-ucits-etf-acc/ie0003xja0j9"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Tecnologia": 0.25
+      "Finanziari": 0.16
+      "Industriali": 0.11
+      "Salute": 0.11
+      "Consumi ciclici": 0.10
+      "Altro": 0.27
+    top_holdings:
+      "AAPL": 0.042
+      "MSFT": 0.040
+      "NVDA": 0.038
+
+  - isin: "IE00BZ56SW52"
+    name: "WisdomTree Global Quality Dividend Growth UCITS ETF (Acc)"
+    issuer: "WisdomTree"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 2150.0
+    ter_pct: 0.38
+    replication: "physical"
+    exchanges: ["Borsa Italiana", "Xetra"]
+    yahoo_tickers: ["GGRA.MI"]
+    inception_date: "2016-06-03"
+    benchmark_name: "WisdomTree Global Developed Quality Dividend Growth Index"
+    tracking_difference_pct: 0.18
+    source_url: "https://www.wisdomtree.eu/it-it/etfs/quality-dividend-growth/wisdomtree-global-quality-dividend-growth-ucits-etf-usd-acc"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Tecnologia": 0.23
+      "Salute": 0.17
+      "Industriali": 0.15
+      "Consumi difensivi": 0.14
+      "Finanziari": 0.11
+      "Consumi ciclici": 0.09
+      "Altro": 0.11
+    top_holdings:
+      "MSFT": 0.045
+      "AAPL": 0.042
+      "NVDA": 0.035
+      "JNJ": 0.025
+      "PG": 0.024
+      "KO": 0.022
+      "HD": 0.021
+
+  - isin: "NL0011683594"
+    name: "VanEck Morningstar Developed Markets Dividend Leaders UCITS ETF (Dist)"
+    issuer: "VanEck"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Netherlands"
+    aum_eur_m: 1550.0
+    ter_pct: 0.38
+    replication: "physical"
+    exchanges: ["Borsa Italiana", "Xetra"]
+    yahoo_tickers: ["TDIV.MI"]
+    inception_date: "2016-05-23"
+    benchmark_name: "Morningstar Developed Markets Large Cap Dividend Leaders Index"
+    tracking_difference_pct: 0.20
+    source_url: "https://www.vaneck.com/it/it/investments/dividend-etf/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Finanziari": 0.35
+      "Salute": 0.14
+      "Energia": 0.13
+      "Consumi difensivi": 0.10
+      "Comunicazioni": 0.09
+      "Utilities": 0.08
+      "Altro": 0.11
+    top_holdings:
+      "HSBA.L": 0.046
+      "TTE.PA": 0.044
+      "VZ": 0.040
+      "PFE": 0.038
+      "CVX": 0.036
+      "ALV.DE": 0.034
+
+  - isin: "IE00B9CQXS71"
+    name: "SPDR S&P Global Dividend Aristocrats UCITS ETF (Dist)"
+    issuer: "State Street SPDR"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 1180.0
+    ter_pct: 0.45
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["ZPRG.DE"]
+    inception_date: "2013-05-14"
+    benchmark_name: "S&P Global Dividend Aristocrats Quality Income Index"
+    tracking_difference_pct: null
+    source_url: "https://www.ssga.com/it/it/individual/etfs/funds/spdr-sp-global-dividend-aristocrats-ucits-etf-zprg-gy"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Finanziari": 0.25
+      "Utilities": 0.17
+      "Immobiliare": 0.14
+      "Industriali": 0.11
+      "Consumi difensivi": 0.10
+      "Altro": 0.23
+    top_holdings: {}
+
+  - isin: "IE00B6YX5D40"
+    name: "SPDR S&P US Dividend Aristocrats UCITS ETF (Dist)"
+    issuer: "State Street SPDR"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "USA"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 3400.0
+    ter_pct: 0.35
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["SPYD.DE"]
+    inception_date: "2011-10-14"
+    benchmark_name: "S&P High Yield Dividend Aristocrats Index"
+    tracking_difference_pct: 0.12
+    source_url: "https://www.ssga.com/it/it/individual/etfs/funds/spdr-sp-us-dividend-aristocrats-ucits-etf-dist-spyd-gy"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Industriali": 0.19
+      "Consumi difensivi": 0.17
+      "Utilities": 0.15
+      "Finanziari": 0.13
+      "Materiali": 0.10
+      "Salute": 0.09
+      "Tecnologia": 0.06
+      "Immobiliare": 0.06
+      "Altro": 0.05
+    top_holdings:
+      "CVX": 0.025
+      "JNJ": 0.022
+      "PG": 0.021
+      "KO": 0.020
+      "PEP": 0.019
+
+  - isin: "IE00BYXVGX24"
+    name: "Fidelity US Quality Income UCITS ETF (Dist)"
+    issuer: "Fidelity"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "USA"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 1420.0
+    ter_pct: 0.25
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["FUSD.DE"]
+    inception_date: "2017-03-27"
+    benchmark_name: "Fidelity US Quality Income Index"
+    tracking_difference_pct: 0.05
+    source_url: "https://www.fidelity-italia.it/fondi/scheda-informativa/IE00BYXVGX24"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Tecnologia": 0.30
+      "Finanziari": 0.14
+      "Salute": 0.13
+      "Consumi ciclici": 0.10
+      "Industriali": 0.09
+      "Comunicazioni": 0.08
+      "Altro": 0.16
+    top_holdings:
+      "AAPL": 0.065
+      "MSFT": 0.060
+      "NVDA": 0.058
+      "AVGO": 0.026
+
+  - isin: "IE00BKM4H312"
+    name: "iShares MSCI USA Quality Dividend ESG UCITS ETF USD (Dist)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "USA"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 810.0
+    ter_pct: 0.35
+    replication: "physical"
+    exchanges: ["Xetra"]
+    yahoo_tickers: ["QDVD.DE"]
+    inception_date: "2014-06-06"
+    benchmark_name: "MSCI USA High Dividend Yield ESG Reduced Carbon Target Select Index"
+    tracking_difference_pct: 0.10
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/264659/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Tecnologia": 0.25
+      "Salute": 0.18
+      "Finanziari": 0.15
+      "Consumi difensivi": 0.13
+      "Industriali": 0.12
+      "Altro": 0.17
+    top_holdings:
+      "MSFT": 0.048
+      "AAPL": 0.045
+      "JNJ": 0.032
+      "PG": 0.030
+
+  - isin: "LU0292096186"
+    name: "Xtrackers STOXX Global Select Dividend 100 Swap UCITS ETF 1D"
+    issuer: "DWS Xtrackers"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Luxembourg"
+    aum_eur_m: 670.0
+    ter_pct: 0.50
+    replication: "synthetic"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["XGSD.DE"]
+    inception_date: "2007-06-01"
+    benchmark_name: "STOXX Global Select Dividend 100 Index"
+    tracking_difference_pct: -0.10
+    source_url: "https://etf.dws.com/it-it/LU0292096186/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Finanziari": 0.31
+      "Utilities": 0.16
+      "Energia": 0.12
+      "Comunicazioni": 0.10
+      "Immobiliare": 0.09
+      "Altro": 0.22
+    top_holdings: {}
+
+  - isin: "DE000A0F5UH1"
+    name: "iShares STOXX Global Select Dividend 100 UCITS ETF (DE) (Dist)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Germany"
+    aum_eur_m: 2450.0
+    ter_pct: 0.46
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["ISPA.DE"]
+    inception_date: "2009-09-25"
+    benchmark_name: "STOXX Global Select Dividend 100 Index"
+    tracking_difference_pct: -0.15
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/251973/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Finanziari": 0.31
+      "Utilities": 0.16
+      "Energia": 0.12
+      "Comunicazioni": 0.10
+      "Immobiliare": 0.09
+      "Altro": 0.22
+    top_holdings: {}
+
+  # --- BROAD MARKET / NON-DIVIDEND (PER VERIFICA FILTRO STRATEGIA GATE 1) ---
+  - isin: "IE00B3ZW0K18"
+    name: "iShares S&P 500 EUR Hedged UCITS ETF (Acc)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "USA"
+    currency_hedged_eur: true
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 6900.0
+    ter_pct: 0.20
+    replication: "physical"
+    exchanges: ["Borsa Italiana", "Xetra"]
+    yahoo_tickers: ["IUSE.MI"]
+    inception_date: "2010-09-30"
+    benchmark_name: "S&P 500 EUR Hedged Index"
+    tracking_difference_pct: 0.05
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/251903/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Tecnologia": 0.32
+      "Finanziari": 0.13
+      "Salute": 0.12
+      "Consumi ciclici": 0.10
+      "Comunicazioni": 0.09
+      "Industriali": 0.08
+      "Altro": 0.16
+    top_holdings:
+      "AAPL": 0.070
+      "MSFT": 0.065
+      "NVDA": 0.062
+
+  - isin: "IE00B4L5Y983"
+    name: "iShares Core MSCI World UCITS ETF USD (Acc)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 85000.0
+    ter_pct: 0.20
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["EUNL.DE"]
+    inception_date: "2009-09-25"
+    benchmark_name: "MSCI World Index"
+    tracking_difference_pct: 0.02
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/251882/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Tecnologia": 0.25
+      "Finanziari": 0.16
+      "Industriali": 0.11
+      "Salute": 0.11
+      "Consumi ciclici": 0.10
+      "Altro": 0.27
+    top_holdings:
+      "AAPL": 0.048
+      "MSFT": 0.044
+      "NVDA": 0.042
+
+  - isin: "LU0147308422"
+    name: "UBS Core MSCI EMU UCITS ETF EUR (Dist)"
+    issuer: "UBS Asset Management"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: true
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Luxembourg"
+    aum_eur_m: 3100.0
+    ter_pct: 0.12
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["UIM4.DE"]
+    inception_date: "2002-09-19"
+    benchmark_name: "MSCI EMU Index"
+    tracking_difference_pct: 0.08
+    source_url: "https://www.ubs.com/it/it/assetmanagement/funds/etf/lu0147308422.html"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Finanziari": 0.20
+      "Industriali": 0.18
+      "Tecnologia": 0.13
+      "Consumi ciclici": 0.13
+      "Salute": 0.08
+      "Altro": 0.28
+    top_holdings: {}
+
+  # --- ESPANSIONE UNIVERSO NON PRE-FILTRATO (DIVIDEND, LOW VOL, BROAD MARKET, EMERGENTI, COMMODITY) ---
+  - isin: "IE00BZ4BMM98"
+    name: "Invesco EURO STOXX High Dividend Low Volatility UCITS ETF (Dist)"
+    issuer: "Invesco"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: true
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 145.0
+    ter_pct: 0.30
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["EHDV.DE", "EUHD.MI"]
+    inception_date: "2016-01-06"
+    benchmark_name: "EURO iSTOXX High Dividend Low Volatility 50 Index"
+    tracking_difference_pct: 0.10
+    source_url: "https://www.invesco.com/it/it/financial-products/etfs/invesco-euro-stoxx-high-dividend-low-volatility-ucits-etf-dist.html"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Finanziari": 0.28
+      "Utilities": 0.18
+      "Comunicazioni": 0.12
+      "Industriali": 0.11
+      "Energia": 0.09
+      "Altro": 0.22
+    top_holdings: {}
+
+  - isin: "IE00BQZJBX31"
+    name: "WisdomTree Europe Equity Income UCITS ETF (Dist)"
+    issuer: "WisdomTree"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 195.0
+    ter_pct: 0.29
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["WTEU.DE"]
+    inception_date: "2014-10-21"
+    benchmark_name: "WisdomTree Europe High Dividend Index"
+    tracking_difference_pct: 0.15
+    source_url: "https://www.wisdomtree.eu/it-it/etfs/equities/wisdomtree-europe-equity-income-ucits-etf"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Finanziari": 0.29
+      "Utilities": 0.13
+      "Energia": 0.12
+      "Consumi difensivi": 0.11
+      "Comunicazioni": 0.10
+      "Altro": 0.25
+    top_holdings: {}
+
+  - isin: "IE00B8KQVH80"
+    name: "Invesco S&P 500 High Dividend Low Volatility UCITS ETF (Dist)"
+    issuer: "Invesco"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "USA"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 410.0
+    ter_pct: 0.30
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["HDLV.DE", "HDLV.MI"]
+    inception_date: "2015-05-11"
+    benchmark_name: "S&P 500 Low Volatility High Dividend Index"
+    tracking_difference_pct: 0.08
+    source_url: "https://www.invesco.com/it/it/financial-products/etfs/invesco-sp-500-high-dividend-low-volatility-ucits-etf-dist.html"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Immobiliare": 0.21
+      "Utilities": 0.18
+      "Consumi difensivi": 0.17
+      "Salute": 0.12
+      "Finanziari": 0.11
+      "Altro": 0.21
+    top_holdings: {}
+
+  - isin: "IE00BZ56RN96"
+    name: "WisdomTree Global Quality Dividend Growth UCITS ETF (Dist)"
+    issuer: "WisdomTree"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 480.0
+    ter_pct: 0.38
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["WTEQ.DE"]
+    inception_date: "2016-06-03"
+    benchmark_name: "WisdomTree Global Developed Quality Dividend Growth Index"
+    tracking_difference_pct: 0.18
+    source_url: "https://www.wisdomtree.eu/it-it/etfs/quality-dividend-growth/wisdomtree-global-quality-dividend-growth-ucits-etf-usd"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Tecnologia": 0.23
+      "Salute": 0.17
+      "Industriali": 0.15
+      "Consumi difensivi": 0.14
+      "Finanziari": 0.11
+      "Altro": 0.20
+    top_holdings: {}
+
+  - isin: "IE00BYYHSQ67"
+    name: "iShares MSCI World Quality Dividend ESG UCITS ETF (Dist)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 960.0
+    ter_pct: 0.38
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["WINC.DE"]
+    inception_date: "2017-06-12"
+    benchmark_name: "MSCI World High Dividend Yield ESG Reduced Carbon Target Select Index"
+    tracking_difference_pct: 0.12
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/288147/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Tecnologia": 0.21
+      "Salute": 0.17
+      "Finanziari": 0.16
+      "Industriali": 0.13
+      "Consumi difensivi": 0.12
+      "Altro": 0.21
+    top_holdings: {}
+
+  - isin: "IE0003UVYC20"
+    name: "JPM Global Equity Premium Income Active UCITS ETF (Dist)"
+    issuer: "J.P. Morgan Asset Management"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 850.0
+    ter_pct: 0.35
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["JGPI.DE"]
+    inception_date: "2023-11-30"
+    benchmark_name: "MSCI World Index"
+    tracking_difference_pct: null
+    source_url: "https://am.jpmorgan.com/it/it/asset-management/per/products/jpm-global-equity-premium-income-active-ucits-etf-usd-dist-ie0003uvyc20"
+    as_of: "2026-11-30"
+    confidence: "media"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00B579F325"
+    name: "SPDR S&P Emerging Markets Dividend Aristocrats UCITS ETF (Dist)"
+    issuer: "State Street SPDR"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Emergenti"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 170.0
+    ter_pct: 0.55
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["SPYV.DE"]
+    inception_date: "2011-10-14"
+    benchmark_name: "S&P Emerging Markets Dividend Opportunities Index"
+    tracking_difference_pct: null
+    source_url: "https://www.ssga.com/it/it/individual/etfs/funds/spdr-sp-emerging-markets-dividend-aristocrats-ucits-etf-spyv-gy"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00BWTN6Y99"
+    name: "Invesco FTSE Emerging Markets High Dividend Low Volatility UCITS ETF (Dist)"
+    issuer: "Invesco"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Emergenti"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 110.0
+    ter_pct: 0.49
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["EUHD.MI"]
+    inception_date: "2016-05-27"
+    benchmark_name: "FTSE Emerging High Dividend Low Volatility Index"
+    tracking_difference_pct: null
+    source_url: "https://www.invesco.com/it/it/financial-products/etfs/invesco-ftse-emerging-markets-high-dividend-low-volatility-ucits-etf-dist.html"
+    as_of: "2026-11-30"
+    confidence: "media"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00B441G979"
+    name: "iShares MSCI World EUR Hedged UCITS ETF (Acc)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Mondo"
+    currency_hedged_eur: true
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 3800.0
+    ter_pct: 0.55
+    replication: "physical"
+    exchanges: ["Borsa Italiana", "Xetra"]
+    yahoo_tickers: ["IWDE.MI"]
+    inception_date: "2010-09-30"
+    benchmark_name: "MSCI World 100% Hedged to EUR Index"
+    tracking_difference_pct: 0.05
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/251881/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights:
+      "Tecnologia": 0.25
+      "Finanziari": 0.16
+      "Industriali": 0.11
+      "Salute": 0.11
+      "Altro": 0.37
+    top_holdings: {}
+
+  - isin: "IE00B8FHGS14"
+    name: "iShares Edge MSCI World Minimum Volatility UCITS ETF (Acc)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "low_volatility"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 3200.0
+    ter_pct: 0.30
+    replication: "physical"
+    exchanges: ["Borsa Italiana", "Xetra"]
+    yahoo_tickers: ["MVOL.MI"]
+    inception_date: "2012-11-30"
+    benchmark_name: "MSCI World Minimum Volatility Index"
+    tracking_difference_pct: 0.05
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/251382/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00B86MWN23"
+    name: "iShares Edge MSCI Europe Minimum Volatility UCITS ETF (Acc)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "low_volatility"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 1100.0
+    ter_pct: 0.25
+    replication: "physical"
+    exchanges: ["Borsa Italiana", "Xetra"]
+    yahoo_tickers: ["MVEU.MI"]
+    inception_date: "2012-11-30"
+    benchmark_name: "MSCI Europe Minimum Volatility Index"
+    tracking_difference_pct: 0.06
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/251381/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00BK5BQT80"
+    name: "Vanguard FTSE All-World UCITS ETF (Acc)"
+    issuer: "Vanguard"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 18500.0
+    ter_pct: 0.14
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["VWCE.DE", "VWCE.MI"]
+    inception_date: "2019-07-23"
+    pac_group: "vanguard-ftse-all-world-xetra"
+    benchmark_name: "FTSE All-World Index"
+    tracking_difference_pct: 0.02
+    source_url: "https://www.it.vanguard/professional/prodotti/etf/azionario/9679/ftse-all-world-ucits-etf-usd-accumulating"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00B3RBWM25"
+    name: "Vanguard FTSE All-World UCITS ETF (Dist)"
+    issuer: "Vanguard"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 16200.0
+    ter_pct: 0.14
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["VGWL.DE", "VWRL.MI"]
+    inception_date: "2012-05-22"
+    pac_group: "vanguard-ftse-all-world-xetra"
+    benchmark_name: "FTSE All-World Index"
+    tracking_difference_pct: 0.02
+    source_url: "https://www.it.vanguard/professional/prodotti/etf/azionario/9505/ftse-all-world-ucits-etf-usd-distributing"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "LU0908500753"
+    name: "Amundi Core STOXX Europe 600 UCITS ETF (Acc)"
+    issuer: "Amundi"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Luxembourg"
+    aum_eur_m: 10500.0
+    ter_pct: 0.07
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["LYP6.DE"]
+    inception_date: "2013-04-03"
+    benchmark_name: "STOXX Europe 600 Index"
+    tracking_difference_pct: 0.01
+    source_url: "https://www.amundietf.it/it/privati/products/equity/amundi-core-stoxx-europe-600-ucits-etf-acc/lu0908500753"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00B53QG562"
+    name: "iShares Core MSCI EMU UCITS ETF (Acc)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: true
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 5400.0
+    ter_pct: 0.12
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["SXR7.DE"]
+    inception_date: "2010-01-12"
+    benchmark_name: "MSCI EMU Index"
+    tracking_difference_pct: -0.05
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/253716/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00B1YZSC51"
+    name: "iShares Core MSCI Europe UCITS ETF (Dist)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 9800.0
+    ter_pct: 0.12
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["IQQY.DE"]
+    inception_date: "2007-07-06"
+    benchmark_name: "MSCI Europe Index"
+    tracking_difference_pct: 0.02
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/251861/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00B4K48X80"
+    name: "iShares Core MSCI Europe UCITS ETF (Acc)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Europa"
+    currency_hedged_eur: false
+    eurozone_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 8900.0
+    ter_pct: 0.12
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["EUNK.DE"]
+    inception_date: "2009-09-25"
+    benchmark_name: "MSCI Europe Index"
+    tracking_difference_pct: 0.02
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/251860/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00B3XXRP09"
+    name: "Vanguard S&P 500 UCITS ETF (Dist)"
+    issuer: "Vanguard"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "USA"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "dist"
+    domicile: "Ireland"
+    aum_eur_m: 38000.0
+    ter_pct: 0.07
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["VUSA.DE", "VUSA.MI"]
+    inception_date: "2012-05-22"
+    benchmark_name: "S&P 500 Index"
+    tracking_difference_pct: -0.02
+    source_url: "https://www.it.vanguard/professional/prodotti/etf/azionario/9503/sp-500-ucits-etf-usd-distributing"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00BFMXXD54"
+    name: "Vanguard S&P 500 UCITS ETF (Acc)"
+    issuer: "Vanguard"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "USA"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 19000.0
+    ter_pct: 0.07
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["VUAA.DE", "VUAA.MI"]
+    inception_date: "2019-05-14"
+    benchmark_name: "S&P 500 Index"
+    tracking_difference_pct: -0.02
+    source_url: "https://www.it.vanguard/professional/prodotti/etf/azionario/9694/sp-500-ucits-etf-usd-accumulating"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00B6R52259"
+    name: "iShares MSCI ACWI UCITS ETF (Acc)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 17000.0
+    ter_pct: 0.20
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["IUSQ.DE"]
+    inception_date: "2011-10-21"
+    benchmark_name: "MSCI ACWI Index"
+    tracking_difference_pct: 0.03
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/251850/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00BKM4GZ66"
+    name: "iShares Core MSCI EM IMI UCITS ETF (Acc)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Emergenti"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 21000.0
+    ter_pct: 0.18
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["IS3N.DE"]
+    inception_date: "2014-05-30"
+    benchmark_name: "MSCI Emerging Markets IMI Index"
+    tracking_difference_pct: 0.05
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/264659/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00B52VJ196"
+    name: "iShares MSCI World SRI UCITS ETF (Acc)"
+    issuer: "BlackRock iShares"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 8200.0
+    ter_pct: 0.20
+    replication: "physical"
+    exchanges: ["Borsa Italiana", "Xetra"]
+    yahoo_tickers: ["SUSW.MI"]
+    inception_date: "2017-10-12"
+    benchmark_name: "MSCI World SRI Select Reduced Fossil Fuel Index"
+    tracking_difference_pct: 0.04
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/290846/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "LU1681043599"
+    name: "Amundi MSCI World Swap UCITS ETF (Acc)"
+    issuer: "Amundi"
+    asset_class: "equity"
+    strategy: "broad_market"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Luxembourg"
+    aum_eur_m: 4100.0
+    ter_pct: 0.38
+    replication: "synthetic"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["AMEW.DE"]
+    inception_date: "2018-04-18"
+    benchmark_name: "MSCI World Index"
+    tracking_difference_pct: 0.02
+    source_url: "https://www.amundietf.it/it/privati/products/equity/amundi-msci-world-swap-ucits-etf-eur-acc/lu1681043599"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "IE00B4ND3602"
+    name: "iShares Physical Gold ETC"
+    issuer: "BlackRock iShares"
+    asset_class: "commodity"
+    strategy: "commodity"
+    area: "Mondo"
+    currency_hedged_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Ireland"
+    aum_eur_m: 16500.0
+    ter_pct: 0.12
+    replication: "physical"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["PPFB.DE"]
+    inception_date: "2011-04-08"
+    benchmark_name: "LBMA Gold Price"
+    tracking_difference_pct: 0.12
+    source_url: "https://www.ishares.com/it/investitore-privato/it/prodotti/258441/"
+    as_of: "2026-11-30"
+    confidence: "alta"
+    sector_weights: {}
+    top_holdings: {}
+
+  - isin: "FR0010717090"
+    name: "Amundi MSCI EMU High Dividend UCITS ETF Acc"
+    issuer: "Amundi"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Europa"
+    eurozone_eur: true
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "France"
+    aum_eur_m: 385.70
+    ter_pct: 0.30
+    replication: "physical"
+    exchanges: ["Xetra"]
+    yahoo_tickers: ["CD8GR.DE", "CD8.PA"]
+    inception_date: "2009-02-26"
+    benchmark_name: "MSCI EMU High Dividend Yield Net Total Return Local Index"
+    source_url: "https://www.amundietf.ch/pdfDocuments/monthly-factsheet/FR0010717090/FRA/CHE/INSTITUTIONNEL/ETF/20261031"
+    as_of: "2026-10-30"
+    confidence: "alta"
+
+  - isin: "LU1615090864"
+    name: "BNP Paribas Easy Dividend Europe UCITS ETF C"
+    issuer: "BNP Paribas"
+    asset_class: "equity"
+    strategy: "dividend"
+    area: "Europa"
+    eurozone_eur: false
+    listing_currency: "EUR"
+    income_policy: "acc"
+    domicile: "Luxembourg"
+    replication: "synthetic"
+    exchanges: ["Xetra", "Borsa Italiana"]
+    yahoo_tickers: ["EDEU.DE", "EDEU.MI"]
+    benchmark_name: "BNP Paribas High Dividend Europe (EUR) NR"
+    source_url: "https://docfinder.bnpparibas-am.com/api/files/b299abc1-0995-4088-b6af-242099b89425"
+    as_of: "2025-12-31"
+    confidence: "alta"

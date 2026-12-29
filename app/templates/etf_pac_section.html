@@ -1,0 +1,239 @@
+<section id="pac" class="card pac-single-card">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">SIMULATORE PAC · SINGOLO ETF DALLA CLASSIFICA</p>
+      <h2>Simulatore PAC · Singolo ETF</h2>
+      <p class="section-note">Simula un piano futuro o un backtest storico su un ETF selezionato dalla classifica Gate 1 + Gate 2 (con eventuale confronto Acc/Dist e fino a 6 ETF benchmark). Per simulare il paniere diversificato a pesi uguali usa la sezione dedicata <a href="#basketPacSection">Simulatore PAC · Paniere Multi-ETF ↓</a>.</p>
+    </div>
+  </div>
+
+  <form id="pacForm" class="pac-form-stack">
+    <fieldset class="pac-group">
+      <legend>1. Selezione ETF e modalità</legend>
+      <div class="scouting-grid">
+        <label>Analisi
+          <select id="pacMode">
+            <option value="plan">Piano da oggi</option>
+            <option value="history">Confronto storico</option>
+          </select>
+        </label>
+        <label class="pac-span-2">ETF dalla classifica
+          <select name="group" id="pacPair" required disabled>
+            <option value="">Attendo la classifica…</option>
+          </select>
+        </label>
+        <label style="grid-column: 1 / -1;">ETF di confronto (facoltativo · da analisi manuale o ticker/ISIN separati da virgola, max 6)
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <input id="pacCompareInput" name="compare_tickers" type="text" placeholder="es. VWCE.DE, VHYL.MI, IE00B4L5Y983" style="flex:1;">
+            <button id="pacCompareClearBtn" type="button" class="secondary-btn" style="white-space:nowrap; padding:0.48rem 0.75rem;">Pulisci</button>
+          </div>
+        </label>
+        <div id="pacManualChips" class="section-note pac-manual-chips" style="grid-column: 1 / -1;" hidden></div>
+      </div>
+      <p id="pacSelectionNote" class="section-note pac-inline-note"></p>
+    </fieldset>
+
+    <fieldset class="pac-group">
+      <legend>2. Versamenti e orizzonte</legend>
+      <div class="scouting-grid">
+        <label>Importo rata (€)
+          <input name="amount_eur" type="number" min="0.01" max="1000000" step="0.01" value="400" required>
+        </label>
+        <label>Versamento iniziale (€)
+          <input name="initial_eur" type="number" min="0" max="100000000" step="0.01" value="0" required>
+        </label>
+        <label>Frequenza
+          <select name="frequency_months">
+            <option value="1">Mensile</option>
+            <option value="2">Bimestrale</option>
+            <option value="3">Trimestrale</option>
+            <option value="6">Semestrale</option>
+            <option value="12">Annuale</option>
+          </select>
+        </label>
+        <label>Durata (mesi · fino a 360 Piano, 120 storico)
+          <input name="months" type="number" min="12" max="360" step="1" value="120" required>
+        </label>
+        <label>Mese iniziale (facoltativo)
+          <input name="start_month" type="month" aria-describedby="pacWindowNote">
+        </label>
+        <label>Quote
+          <select name="fractional">
+            <option value="false">Intere</option>
+            <option value="true">Frazionarie</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="pac-group">
+      <legend>3. Costi e fiscalità</legend>
+      <div class="scouting-grid">
+        <label>Commissione per ordine (€)
+          <input name="commission_eur" type="number" min="0" max="1000" step="0.01" value="1" required>
+        </label>
+        <label>Spread totale (punti base)
+          <input name="spread_bps" type="number" min="0" max="500" step="0.1" value="10" required>
+        </label>
+        <label id="pacDistTaxWrap">Aliquota sui proventi (%)
+          <input name="distribution_tax_pct" type="number" min="0" max="100" step="0.01" value="26" required>
+        </label>
+        <label>Aliquota sui guadagni alla vendita (%)
+          <input name="gain_tax_pct" type="number" min="0" max="100" step="0.01" value="26" required>
+        </label>
+        <label>Prelievo annuo stimato (%)
+          <input name="annual_levy_pct" type="number" min="0" max="5" step="0.01" value="0.20" required>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset id="pacPlanInputs" class="pac-group">
+      <legend>4. Obiettivi, rendimento e stress test (Piano da oggi)</legend>
+      <div class="scouting-grid">
+        <label>Quota del versamento iniziale in ETF (%)
+          <input name="initial_etf_pct" type="number" min="0" max="100" step="0.01" placeholder="Come le rate">
+        </label>
+        <label>Capitale necessario alla scadenza (€)
+          <input name="target_eur" type="number" min="0.01" max="100000000" step="0.01" required>
+        </label>
+        <label>Perdita sui versamenti che puoi sostenere (€)
+          <input name="max_loss_eur" type="number" min="0" max="100000000" step="0.01" required>
+        </label>
+        <label>Rendimento annuo atteso (media 5Y ETF)
+          <input id="pacExpectedReturnDisplay" type="text" value="Auto (media 5Y ETF selezionato)" readonly aria-readonly="true" style="background:#eef2f0; color:var(--muted); cursor:default;">
+        </label>
+        <label>Cap prudenziale rendimento auto (%)
+          <input name="prudent_return_cap_pct" type="number" min="0" max="25" step="0.5" value="8.0">
+        </label>
+        <label>Inflazione annua stimata (%)
+          <input name="inflation_pct" type="number" min="0" max="15" step="0.1" value="2.0" required>
+        </label>
+        <label>Calo aggiuntivo per la prova di stress (%)
+          <input name="shock_pct" type="number" min="0" max="90" step="0.1" value="0" required aria-describedby="pacShockNote">
+        </label>
+        <label id="pacIncomeNeededWrap">Proventi da incassare nell’ultimo anno (€)
+          <input name="income_needed_eur" type="number" min="0" max="1000000" step="0.01" value="0" required>
+        </label>
+      </div>
+      <p class="section-note pac-inline-note" id="pacShockNote">Con 0% si verifica il solo scenario base. Un valore positivo simula anche un calo all’inizio e uno alla scadenza.</p>
+    </fieldset>
+
+    <div class="pac-action-bar">
+      <button id="pacSubmit" type="submit" class="primary" disabled>Verifica il piano</button>
+      <div class="pac-action-meta">
+        <p id="pacStatus" class="pac-status-line" role="status" aria-live="polite"></p>
+        <p id="pacWindowNote" class="section-note" style="margin:0;">Con il mese iniziale vuoto, il piano parte il mese prossimo. Il rendimento annuo viene calcolato automaticamente dalla media degli ultimi 5 anni dell’ETF selezionato.</p>
+      </div>
+    </div>
+  </form>
+
+  <div id="pacPlanResult" class="pac-results-stack" hidden>
+    <div class="pac-result-block">
+      <h3 class="pac-block-title">Esito sintetico del piano</h3>
+      <p id="pacPlanSummary" style="margin:0 0 0.5rem; font-weight:600;"></p>
+      <div id="pacPlanInsights" class="kpi-strip"></div>
+      <p id="pacPlanCash" class="section-note" style="margin:0.35rem 0 0.2rem;"></p>
+      <p id="pacPlanQuotes" class="section-note" style="margin:0;"></p>
+    </div>
+
+    <div class="pac-result-block">
+      <div class="pac-block-header">
+        <div>
+          <h3 class="pac-block-title">Confronto allocazioni ETF vs Liquidità</h3>
+          <p class="section-note" style="margin:0;">Verifica quali quote in ETF rispettano i tuoi vincoli di capitale e perdita.</p>
+        </div>
+        <label class="pac-inline-control">Politica dei proventi
+          <select id="pacPlanPolicy">
+            <option value="acc">Accumulazione</option>
+            <option value="dist_reinvest">Distribuzione con reinvestimento</option>
+            <option value="dist_cash">Distribuzione con incasso</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr id="pacPlanHead"><th>Quota della rata in ETF</th><th>Versamento iniziale destinato all’ETF</th><th>Capitale finale stimato</th><th>Ammanco rispetto all’obiettivo</th><th>Proventi incassati nell’ultimo anno</th><th>Esito</th></tr>
+          </thead>
+          <tbody id="pacPlanMetrics"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pac-result-block">
+      <div class="pac-block-header">
+        <div>
+          <h3 class="pac-block-title">Andamento del capitale nel piano</h3>
+          <p class="section-note" style="margin:0;">Confronto tra valore nominale, potere d’acquisto reale, versamenti cumulati e obiettivo.</p>
+        </div>
+        <label class="pac-inline-control">Quota della rata in ETF nel grafico
+          <select id="pacPlanAllocation">
+            <option value="0">Solo liquidità</option>
+            <option value="25" selected>25%</option>
+            <option value="50">50%</option>
+            <option value="75">75%</option>
+            <option value="100">100%</option>
+          </select>
+        </label>
+      </div>
+      <p id="pacPlanCompareNotice" class="section-note" style="margin:0 0 0.5rem; color:#b45309;" hidden></p>
+      <div id="pacPlanChart" class="plot"></div>
+    </div>
+
+    <div id="pacPlanCompareWrap" class="pac-result-block" hidden>
+      <h3 class="pac-block-title">Confronto proiezione a scadenza con altri ETF</h3>
+      <p class="section-note" style="margin:0 0 0.6rem;">Calcolato alla stessa quota ETF selezionata nel grafico sopra.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ETF</th>
+              <th>Politica</th>
+              <th>Rend. 5Y usato</th>
+              <th>Capitale finale stimato</th>
+              <th>Differenza vs principale</th>
+              <th>Ammanco peggiore nelle prove</th>
+              <th>Esito</th>
+            </tr>
+          </thead>
+          <tbody id="pacPlanCompareBody"></tbody>
+        </table>
+      </div>
+      <ul id="pacPlanCompareErrors" class="warn-list"></ul>
+    </div>
+
+    <details>
+      <summary>Ipotesi del piano</summary>
+      <ul id="pacPlanAssumptions"></ul>
+    </details>
+  </div>
+
+  <div id="pacResult" class="pac-results-stack" hidden>
+    <div class="pac-result-block">
+      <h3 class="pac-block-title">Sintesi confronto storico</h3>
+      <div id="pacClasses" class="section-note" style="margin-bottom:0.5rem;"></div>
+      <div id="pacHistoryInsights" class="kpi-strip"></div>
+    </div>
+
+    <div class="pac-result-block">
+      <h3 class="pac-block-title">Andamento storico del PAC</h3>
+      <div id="pacChart" class="plot"></div>
+    </div>
+
+    <div class="pac-result-block">
+      <h3 class="pac-block-title">Tabella indicatori storici</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr id="pacHistoryHead"><th>Indicatore</th></tr></thead>
+          <tbody id="pacMetrics"></tbody>
+        </table>
+      </div>
+      <ul id="pacCompareErrors" class="warn-list"></ul>
+    </div>
+
+    <details>
+      <summary>Ipotesi di calcolo e fonti</summary>
+      <ul id="pacAssumptions"></ul>
+    </details>
+  </div>
+</section>

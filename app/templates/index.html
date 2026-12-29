@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Dashboard locale per ricerca macroeconomica, settoriale e azionaria auditabile">
+  <title>Macro Sector &amp; Stock Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/shortlist.css') }}?v=1.9.0">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/features.css') }}?v=2.5.0">
+  <script defer src="{{ url_for('static', path='/js/vendor/plotly-2.35.2.min.js') }}"></script>
+  <script defer src="{{ url_for('static', path='/js/app.js') }}?v=2.5.0"></script>
+</head>
+<body>
+  <div id="modeRibbon" class="demo-ribbon" role="status"><strong>CARICAMENTO</strong><span>Verifica modalità e provenienza dei dati…</span></div>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Research workspace · USA · Europa · Cina</p>
+      <h1>Macro Sector <span>&amp;</span> Stock Analyzer</h1>
+      <p class="subtitle">Dal regime macro alla tesi verificabile, con fonti, rischi e audit del punteggio.</p>
+    </div>
+    <div class="top-actions">
+      <button id="ibkrStatusPill" class="ibkr-pill is-loading" type="button" title="Clicca per verificare lo stato della connessione IBKR">
+        <span class="ibkr-dot" aria-hidden="true"></span>
+        <span class="ibkr-text">IBKR: verifica…</span>
+      </button>
+      <button id="refreshBtn" class="primary"><span aria-hidden="true">↻</span> Aggiorna dati e news</button>
+      <div class="updated">Ultimo aggiornamento<br><strong id="lastUpdated">—</strong></div>
+    </div>
+  </header>
+
+  <div id="progressWrap" class="progress-wrap" hidden aria-live="polite">
+    <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+    <span id="progressText">Preparazione analisi…</span>
+  </div>
+
+  <nav class="section-nav" aria-label="Sezioni dashboard">
+    <a href="#settings">Impostazioni</a><a href="#macro">Macro</a><a href="#geopolitics">Rischi</a><a href="#sectors">Settori</a>
+    <a href="#etfs">ETF</a><a href="/etf-scouting">Scouting ETF</a><a href="#shortlist">Titoli</a><a href="#news">News</a><a href="#whatif">What-If</a><a href="#quality">Qualità</a><a href="#portfolio">Portafoglio</a>
+  </nav>
+
+  <main>
+    <section id="settings" class="card">
+      <div class="section-heading"><div><p class="eyebrow">CONFIGURAZIONE INIZIALE</p><h2>Universo, profilo e soglie</h2></div><span id="saveStatus"></span></div>
+      <form id="settingsForm" class="settings-grid">
+        <label>Valuta<input name="reference_currency" value="EUR" maxlength="3"></label>
+        <label>Orizzonte (mesi)<input name="horizon_months" type="number" min="1" max="60"></label>
+        <label>Rischio<select name="risk_profile"><option>basso</option><option>medio</option><option>alto</option></select></label>
+        <label>Market cap minima (M)<input name="min_market_cap_m" type="number" min="0"></label>
+        <label>Liquidità giornaliera minima (M)<input name="min_daily_liquidity_m" type="number" min="0" step="0.1"></label>
+        <label>Numero massimo settori<input name="max_sectors" type="number" min="1" max="20"></label>
+        <label>Massimo titoli per settore<input name="max_stocks_per_sector" type="number" min="1" max="20"></label>
+        <label>Emivita news (giorni)<input name="news_half_life_days" type="number" min="1" max="365"></label>
+        <button type="submit" class="primary">Salva impostazioni e ricalcola</button>
+      </form>
+      <details><summary>Pesi dell’algoritmo</summary><div id="weightsView" class="weights"></div></details>
+    </section>
+
+    <section class="filter-bar card" aria-label="Filtri">
+      <label>Area<select id="geoFilter"><option value="all">Tutte</option><option>Stati Uniti</option><option>Europa</option><option>Cina</option></select></label>
+      <label>Settore<select id="sectorFilter"><option value="all">Tutti i settori</option></select></label>
+      <label>Profilo rischio<select id="riskFilter"><option>basso</option><option selected>medio</option><option>alto</option></select></label>
+      <label>Orizzonte<select id="horizonFilter"><option>6 mesi</option><option selected>12 mesi</option><option>18 mesi</option></select></label>
+      <div class="export-group"><span>Esporta</span><a href="/api/export/csv">CSV</a><a href="/api/export/json">JSON</a><a href="/api/export/html">HTML</a></div>
+    </section>
+
+    <div id="alert" class="alert" hidden></div>
+
+    <section id="macro" class="section-grid macro-layout">
+      <article class="card hero-card">
+        <div class="section-heading"><div><p class="eyebrow">01 · PANORAMICA MACROECONOMICA</p><h2>Regime corrente</h2></div><span id="macroConfidence" class="confidence">—</span></div>
+        <h3 id="macroRegime" class="regime">Caricamento…</h3>
+        <p id="macroClassification" class="kind-label"></p>
+        <div class="evidence-grid"><div><h4>Indicatori a favore</h4><ul id="macroSupporting"></ul></div><div><h4>Indicatori contrari</h4><ul id="macroContrary"></ul></div></div>
+      </article>
+      <article class="card"><div class="section-heading"><div><p class="eyebrow">INDICATORI</p><h2>Quadro sintetico</h2></div></div><div id="macroIndicators" class="indicator-grid"></div></article>
+      <article class="card business-cycle-card"><div class="section-heading"><div><p class="eyebrow">CICLO ECONOMICO · AREA EURO</p><h2>Fase corrente e scenario ciclico</h2></div><p class="section-note">PIL · produzione · consumi · occupazione</p></div><div id="businessCycle"><div class="empty">Classificazione del ciclo in corso…</div></div></article>
+      <article class="card macro-outlook-card"><div class="section-heading"><div><p class="eyebrow">PREZZI · AREA EURO</p><h2>Inflazione e regime dei prezzi</h2></div></div><div id="inflationOutlook"></div></article>
+      <article class="card macro-outlook-card gold-card"><div class="section-heading"><div><p class="eyebrow">ORO · WORLD BANK + BCE</p><h2>Trend e scenario</h2></div></div><div id="goldOutlook"></div></article>
+      <article class="card macro-series-card"><div class="section-heading"><div><p class="eyebrow">SERIE STORICHE · ULTIMI 12 MESI</p><h2>HICP Area Euro e Oro EUR/USD</h2></div></div><div class="two-col"><div><h3>Inflazione HICP · mensile ufficiale</h3><div id="inflationChart" class="plot compact-plot"></div></div><div><h3>Oro per oncia · settimanale IBKR se disponibile</h3><div id="goldChart" class="plot compact-plot"></div></div></div></article>
+    </section>
+
+    <section id="geopolitics">
+      <div class="section-heading"><div><p class="eyebrow">02 · MAPPA DEI RISCHI</p><h2>Geopolitica e trasmissione settoriale</h2></div></div>
+      <div id="riskMap" class="risk-grid"></div>
+    </section>
+
+    <section id="sectors">
+      <div class="section-heading"><div><p class="eyebrow">03–04 · RANKING SETTORIALE</p><h2>Favoriti e penalizzati</h2></div><p class="section-note">Score 0–100 · pesi configurabili</p></div>
+      <div class="two-col">
+        <article class="card chart-card"><h3>Classifica completa</h3><div id="sectorChart" class="plot" aria-label="Grafico punteggi settoriali"></div><div id="plotFallback" class="empty" hidden>Plotly non disponibile: la tabella resta consultabile.</div></article>
+        <article class="card"><h3>Componenti del punteggio</h3><div class="table-wrap"><table><thead><tr><th>Settore</th><th>Score</th><th>Conf.</th><th>Trend</th></tr></thead><tbody id="sectorRows"></tbody></table></div></article>
+      </div>
+      <div class="two-col rank-panels"><article class="card"><h3 class="positive-title">Settori favoriti</h3><div id="favoredSectors"></div></article><article class="card"><h3 class="negative-title">Settori penalizzati</h3><div id="penalizedSectors"></div></article></div>
+    </section>
+
+    <section id="etfs">
+      <div class="section-heading"><div><p class="eyebrow">05 · ETF SETTORIALI UCITS</p><h2>Strumenti efficienti per i settori favoriti</h2></div><p class="section-note">Costi ufficiali · mercato IBKR delayed · nessun ordine</p></div>
+      <div id="etfList" class="etf-grid"></div>
+      <p id="etfMethodology" class="section-note"></p>
+    </section>
+
+    <section id="shortlist">
+      <div class="section-heading"><div><p class="eyebrow">06 · SHORTLIST PER SETTORE</p><h2>I migliori titoli dei settori in testa</h2></div><p class="section-note">Settori in ordine di ranking · titoli classificati al loro interno</p></div>
+      <article class="card"><div class="section-heading"><div><p class="eyebrow">UNIVERSO E FONDAMENTALI</p><h3>Copertura dinamica IBKR e integrazione SEC/EDGAR</h3></div></div><div id="fundamentalsCoverage"></div></article>
+      <article class="card peer-matrix-card"><div class="section-heading"><div><p class="eyebrow">PEER COMPARISON MATRIX</p><h3>Confronto titoli dello stesso settore</h3></div><label>Settore<select id="peerSectorFilter"></select></label></div><div id="peerMatrix" class="table-wrap"></div><p class="section-note">Verde = miglior valore osservabile nella colonna. “n.d.” resta escluso dal confronto.</p></article>
+      <div class="stock-layout">
+        <div id="stockList" class="stock-list"></div>
+        <article id="stockDetail" class="card stock-detail"><div class="empty">Seleziona un titolo.</div></article>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="section-heading"><div><p class="eyebrow">07 · NEWS ED EVENTI</p><h2>Evidenze con decadimento temporale</h2></div><p class="section-note">Solo rilevanza &gt;70% · duplicati raggruppati per evento</p></div>
+      <div id="newsList" class="news-grid"></div>
+    </section>
+
+    <section id="whatif" class="card">
+      <div class="section-heading"><div><p class="eyebrow">WHAT-IF ANALYSIS</p><h2>Simulatore macroeconomico</h2></div><p class="section-note">Calcolo temporaneo · nessun dato viene salvato</p></div>
+      <form id="simulationForm" class="simulation-form">
+        <label>Variazione inflazione (punti percentuali)<input name="inflation_delta_pp" type="number" min="-10" max="10" step="0.1" value="1"></label>
+        <label>Rischio geopolitico Energia (0–100)<input name="energy_geopolitical_risk" type="number" min="0" max="100" step="1" value="90"></label>
+        <button class="primary" type="submit">Simula ranking</button>
+      </form>
+      <div id="simulationResult" class="simulation-result"><div class="empty">Imposta gli shock e avvia la simulazione.</div></div>
+    </section>
+
+    <section id="quality" class="two-col">
+      <article class="card"><p class="eyebrow">08 · FONTI E QUALITÀ</p><h2>Copertura dei dati</h2><div id="qualityContent"></div><div id="sourceList" class="source-list"></div></article>
+      <article class="card"><p class="eyebrow">09 · STORICO E AUDIT</p><h2>Analisi salvate</h2><div id="historyList"></div><h3>Backtest</h3><div id="backtestBox" class="notice"></div></article>
+    </section>
+
+    <section id="portfolio" class="portfolio-section">
+      <div class="section-heading"><div><p class="eyebrow">10 · SINTESI FINALE</p><h2>Ipotesi di portafoglio investitore</h2></div><p class="section-note">Allocazione rule-based · nessun ordine · nessun rendimento promesso</p></div>
+      <article class="card portfolio-hero"><div id="portfolioSummary"><div class="empty">Elaborazione dell’ipotesi allocativa…</div></div></article>
+      <article class="card portfolio-capital-card">
+        <div class="portfolio-sizing-controls">
+          <label class="portfolio-capital-control" for="portfolioCapital"><span>Disponibilità da allocare (<b id="portfolioCapitalCurrency">EUR</b>)</span><input id="portfolioCapital" type="number" min="1" max="1000000000" step="100" value="100000" inputmode="decimal"></label>
+          <label class="portfolio-capital-control" for="portfolioLeverage"><span>Moltiplicatore leva IB massimo</span><input id="portfolioLeverage" type="number" min="1" max="10" step="0.1" value="1" inputmode="decimal"></label>
+          <label class="portfolio-capital-control" for="portfolioDefaultMargin"><span>Margine iniziale IB predefinito (%)</span><input id="portfolioDefaultMargin" type="number" min="0.01" max="100" step="0.1" value="100" inputmode="decimal"></label>
+        </div>
+        <div id="portfolioSizingSummary" class="portfolio-sizing-summary"><div class="empty">Inserisci l’importo per calcolare le quantità.</div></div>
+        <p class="section-note portfolio-margin-note">Le percentuali di margine sono input locali e modificabili per strumento nella tabella. Verificarle sempre in TWS Preview: non viene creata né trasmessa alcuna richiesta d’ordine. <a href="https://interactivebrokers.github.io/tws-api/margin.html" target="_blank" rel="noopener">Metodo IBKR What-If</a>.</p>
+      </article>
+      <div class="portfolio-layout">
+        <article class="card"><h3>Composizione ipotetica</h3><div id="portfolioChart" class="portfolio-chart" aria-label="Grafico composizione portafoglio"></div></article>
+        <article class="card"><h3>Input e vincoli applicati</h3><div id="portfolioInputs"></div></article>
+      </div>
+      <article class="card portfolio-table-card"><h3>Pesi, importi e quantità</h3><div id="portfolioAllocation" class="table-wrap"></div></article>
+      <article class="notice portfolio-disclaimer" id="portfolioDisclaimer"></article>
+    </section>
+  </main>
+
+  <footer><p><strong>Nota informativa:</strong> strumento di ricerca, non consulenza finanziaria né sistema di trading. Nessun ordine viene inviato.</p><p>Versione {{ version }} · API <a href="/docs">OpenAPI</a></p></footer>
+</body>
+</html>

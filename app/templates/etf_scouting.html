@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Motore di scouting quantitativo ETF UCITS con Gate 1, Gate 2, paniere diversificato e fiscalità italiana">
+  <title>Scouting ETF UCITS · Macro Sector &amp; Stock Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/features.css') }}?v=2.5.0">
+  <style>
+    .scouting-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; align-items: end; }
+    .scouting-grid label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; }
+    .scouting-grid label[hidden], #pacPlanInputs[hidden], .pac-manual-chips[hidden] { display: none; }
+    .pac-manual-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+    .kpi-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(148,163,184,0.22); border-radius: 10px; padding: 0.75rem 0.9rem; }
+    .kpi-box .kpi-label { font-size: 0.76rem; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-box .kpi-val { font-size: 1.25rem; font-weight: 700; margin-top: 0.2rem; }
+    .sortable-th, .sortable-th-manual { cursor: pointer; user-select: none; white-space: nowrap; }
+    .sortable-th:hover, .sortable-th-manual:hover { text-decoration: underline; }
+    th[data-tip] { text-decoration-style: dotted; text-underline-offset: 3px; }
+    .col-tooltip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 300px;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f1f5f9;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      pointer-events: none;
+      white-space: normal;
+    }
+    .col-tooltip strong { display: block; margin-bottom: 0.2rem; color: #38bdf8; }
+    .tax-legend { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; font-size: 0.8rem; margin: 0.35rem 0 0.7rem; opacity: 0.92; }
+    .tax-legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .tax-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+    .tax-swatch-high { background: rgba(16, 185, 129, 0.35); border: 1px solid #10b981; }
+    .tax-swatch-medium { background: rgba(245, 158, 11, 0.35); border: 1px solid #f59e0b; }
+    .tax-swatch-low { background: rgba(239, 68, 68, 0.35); border: 1px solid #ef4444; }
+    tr.tax-eff-high { background: rgba(16, 185, 129, 0.10); }
+    tr.tax-eff-high td:first-child { box-shadow: inset 4px 0 0 #10b981; }
+    tr.tax-eff-high:hover { background: rgba(16, 185, 129, 0.18); }
+    tr.tax-eff-medium { background: rgba(245, 158, 11, 0.11); }
+    tr.tax-eff-medium td:first-child { box-shadow: inset 4px 0 0 #f59e0b; }
+    tr.tax-eff-medium:hover { background: rgba(245, 158, 11, 0.19); }
+    tr.tax-eff-low { background: rgba(239, 68, 68, 0.12); }
+    tr.tax-eff-low td:first-child { box-shadow: inset 4px 0 0 #ef4444; }
+    tr.tax-eff-low:hover { background: rgba(239, 68, 68, 0.20); }
+    .badge { display: inline-block; padding: 0.15rem 0.45rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
+    .badge-eligible { background: rgba(16,185,129,0.18); color: #10b981; }
+    .badge-insufficient { background: rgba(245,158,11,0.18); color: #f59e0b; }
+    .badge-review { background: rgba(56,189,248,0.18); color: #38bdf8; }
+    .badge-excluded { background: rgba(239,68,68,0.18); color: #ef4444; }
+    .badge-manual { background: rgba(168,85,247,0.22); color: #c084fc; }
+    .badge-basket { background: rgba(59,130,246,0.22); color: #60a5fa; margin-left: 0.25rem; }
+    .audit-drawer { margin-top: 1rem; padding: 0.9rem; border-radius: 10px; border: 1px solid rgba(148,163,184,0.25); background: rgba(15,23,42,0.35); }
+    .warn-list { margin: 0.5rem 0 0 1.2rem; color: #f59e0b; font-size: 0.88rem; }
+    .disclaimer-bar { margin-top: 1.5rem; padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(148,163,184,0.25); font-size: 0.84rem; opacity: 0.88; }
+    .batch-bar { margin: 0.75rem 0 1rem; padding: 0.85rem 1rem; border-radius: 9px; border: 1px solid #d9b148; background: #fff9e6; color: #523b07; display: flex; flex-direction: column; gap: 0.65rem; }
+    .batch-bar[hidden] { display: none; }
+    .batch-bar-main { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .batch-bar-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .batch-bar .primary { padding: 0.55rem 0.95rem; font-size: 0.85rem; }
+    .secondary-btn { border: 1px solid #b45309; border-radius: 7px; background: #fff; color: #92400e; padding: 0.52rem 0.9rem; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .secondary-btn:hover { background: #fef3c7; }
+    .batch-track { height: 7px; border-radius: 999px; background: rgba(180, 83, 9, 0.16); overflow: hidden; }
+    .batch-track[hidden] { display: none; }
+    .batch-fill { height: 100%; background: var(--green2); transition: width 0.3s ease; }
+    .pac-single-card { border-top: 4px solid var(--green2); }
+    .pac-basket-card { border-top: 4px solid #2563eb; }
+    .pac-basket-card .eyebrow { color: #1d4ed8; }
+    .pac-basket-btn { background: #1d4ed8; }
+    .pac-basket-btn:hover { background: #1e40af; }
+    .pac-form-stack { display: flex; flex-direction: column; gap: 0.9rem; }
+    .pac-group { margin: 0; padding: 0.9rem 1rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: #f8faf8; }
+    .pac-basket-card .pac-group { background: #f6f9fe; border-color: #dbe6f7; }
+    .pac-group legend { padding: 0 0.45rem; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); }
+    .pac-basket-card .pac-group legend { color: #1d4ed8; }
+    .pac-span-2 { grid-column: span 2; }
+    @media (max-width: 720px) { .pac-span-2 { grid-column: auto; } }
+    .pac-inline-note { margin: 0.55rem 0 0; }
+    .pac-action-bar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.75rem 1rem; border-radius: 10px; background: #eef6f2; border: 1px solid #cce3d8; }
+    .pac-basket-card .pac-action-bar { background: #eff6ff; border-color: #bfdbfe; }
+    .pac-action-meta { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 0.25rem; }
+    .pac-status-line { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+    .pac-status-line:empty { display: none; }
+    .pac-results-stack { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.1rem; }
+    .pac-results-stack[hidden] { display: none; }
+    .pac-result-block { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .pac-block-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .pac-block-title { margin: 0 0 0.25rem; font-size: 1.02rem; }
+    .pac-inline-control { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .pac-basket-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.35rem 0 0.9rem; }
+    .pac-basket-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 0.8rem; color: #1e3a8a; }
+    .pac-basket-chip strong { font-weight: 700; }
+    .pac-diff-pos { color: var(--green); font-weight: 700; }
+    .pac-diff-neg { color: var(--red); font-weight: 700; }
+    .basket-validity-box { margin: 0.75rem 0; padding: 0.85rem 1rem; border-radius: 10px; border: 1px solid var(--line); background: #f8faf8; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.86rem; }
+    .basket-validity-box[hidden] { display: none; }
+    .basket-validity-box.is-maintained { background: #eef8f3; border-color: #a7dfc5; }
+    .basket-validity-box.is-changed { background: #fff8eb; border-color: #f3cc7a; }
+    .basket-validity-box.is-initial { background: #f1f6fd; border-color: #bfd6f6; }
+    .basket-validity-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; }
+    .basket-validity-meta { display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.82rem; color: var(--muted); }
+    .basket-role-badge { display: inline-block; padding: 0.14rem 0.48rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .basket-role-core { background: rgba(16,185,129,0.16); color: #047857; }
+    .basket-role-diversifier { background: rgba(37,99,235,0.14); color: #1d4ed8; }
+    .basket-role-defensive { background: rgba(100,116,139,0.16); color: #334155; }
+  </style>
+  <script defer src="{{ url_for('static', path='/js/vendor/plotly-2.35.2.min.js') }}"></script>
+  <script defer src="{{ url_for('static', path='/js/etf_scouting.js') }}?v=2.4.0"></script>
+  <script defer src="{{ url_for('static', path='/js/etf_pac.js') }}?v=2.4.0"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Macro Sector &amp; Stock Analyzer · Motore Quantitativo Auditabile</p>
+      <h1>Scouting <span>ETF UCITS</span></h1>
+      <p class="subtitle">Gate 1 statico, scoring linearità CAGR × R², stabilità rolling 3Y/5Y, paniere diversificato e fiscalità italiana.</p>
+    </div>
+    <div class="top-actions">
+      <button id="ibkrStatusPill" class="ibkr-pill is-loading" type="button" title="Clicca per verificare lo stato della connessione IBKR">
+        <span class="ibkr-dot" aria-hidden="true"></span>
+        <span class="ibkr-text">IBKR: verifica…</span>
+      </button>
+      <a href="/" class="primary" style="text-decoration:none; padding:0.55rem 0.9rem;">← Dashboard Macro</a>
+      <button id="refreshLiveBtn" class="primary" type="button">↻ Aggiorna dati live</button>
+    </div>
+  </header>
+
+  <nav class="section-nav" aria-label="Sezioni scouting ETF">
+    <a href="#params">Parametri</a>
+    <a href="#ranking">Classifica ordinabile</a>
+    <a href="#manual">Analisi manuale</a>
+    <a href="#pac">PAC Singolo ETF</a>
+    <a href="#basket">Paniere proposto</a>
+    <a href="#basketPacSection">PAC Paniere</a>
+    <a href="#picDetailsSection">Approfondimento PIC &amp; Fiscale</a>
+  </nav>
+
+  <main>
+    <div id="scoutingAlert" class="alert" hidden></div>
+    <div id="batchCompletionBar" class="batch-bar" hidden aria-live="polite">
+      <div class="batch-bar-main">
+        <span id="batchCompletionText"></span>
+        <div class="batch-bar-actions">
+          <button id="completeAllBatchesBtn" class="primary" type="button">▶ Completa tutti i lotti automaticamente</button>
+          <button id="stopBatchesBtn" class="secondary-btn" type="button" hidden>⏹ Ferma</button>
+        </div>
+      </div>
+      <div id="batchTrack" class="batch-track" hidden>
+        <div id="batchFill" class="batch-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <section id="params" class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PARAMETRI YAML + OVERRIDE IN INPUT</p>
+          <h2>Filtri Gate 1, vincoli paniere e fiscalità</h2>
+        </div>
+        <div class="export-group">
+          <span>Esporta</span>
+          <a id="exportCsvLink" hidden>CSV</a>
+          <a id="exportJsonLink" hidden>JSON</a>
+        </div>
+      </div>
+
+      <div class="pac-manual-chips" style="margin-bottom:0.85rem;" aria-label="Preset rapidi scouting">
+        <span style="font-size:0.82rem; opacity:0.85;"><strong>Preset rapidi:</strong></span>
+        <button type="button" class="preset-btn" data-preset="core_default">Core + Dividend (Acc)</button>
+        <button type="button" class="preset-btn" data-preset="core_only">Solo Core Globale/EU (Acc)</button>
+        <button type="button" class="preset-btn" data-preset="dividend">Dividend Compounding</button>
+        <button type="button" class="preset-btn" data-preset="bond_wl">Obbligazionario &amp; White List 12,5%</button>
+        <button type="button" class="preset-btn" data-preset="money_market">Monetario / Liquidità</button>
+        <button type="button" class="preset-btn" data-preset="all_equity">Tutto Azionario (incl. Settoriali)</button>
+      </div>
+
+      <form id="scoutingForm" class="scouting-grid">
+        <label>Asset class
+          <select name="asset_class">
+            <option value="equity" selected>Azionario (equity)</option>
+            <option value="bond">Obbligazionario (bond)</option>
+            <option value="money_market">Monetario (money_market)</option>
+            <option value="commodity">Commodity</option>
+            <option value="all">Tutte le asset class</option>
+          </select>
+        </label>
+        <label>Ruolo / Esposizione
+          <select name="exposure_tier">
+            <option value="core_and_dividend" selected>Core + Dividend + Low Vol</option>
+            <option value="core_broad">Solo Core diversificati</option>
+            <option value="dividend_quality">Solo Dividend / Quality</option>
+            <option value="low_vol">Solo Bassa Volatilità</option>
+            <option value="sector_thematic">Solo Settoriali / Tematici</option>
+            <option value="all">Tutti (esclusi leva/short)</option>
+          </select>
+        </label>
+        <label>Strategia
+          <select name="strategy">
+            <option value="any" selected>Tutte (nessun filtro)</option>
+            <option value="dividend">Solo Dividendi</option>
+          </select>
+        </label>
+        <label>Politica proventi
+          <select name="income_policy">
+            <option value="acc" selected>Solo Accumulo (acc)</option>
+            <option value="both">Acc + Dist</option>
+            <option value="dist">Solo Distribuzione (dist)</option>
+          </select>
+        </label>
+        <label>Domicilio preferito
+          <select name="preferred_domicile">
+            <option value="Ireland" selected>Irlanda</option>
+            <option value="Luxembourg">Lussemburgo</option>
+            <option value="Germany">Germania</option>
+            <option value="Netherlands">Paesi Bassi</option>
+            <option value="France">Francia</option>
+            <option value="any">Qualsiasi (nessuna preferenza)</option>
+          </select>
+        </label>
+        <label>Regola domicilio
+          <select name="domicile_mode">
+            <option value="preference" selected>Preferito (segnala gli altri senza escluderli)</option>
+            <option value="required">Obbligatorio (escludi gli altri domicilii)</option>
+          </select>
+        </label>
+        <label>Copertura EUR extra-Eurozona
+          <select name="require_eur_hedged">
+            <option value="false" selected>Disabilitata (consigliato lungo termine)</option>
+            <option value="true">Richiesta (EUR hedged)</option>
+          </select>
+        </label>
+        <label>Escludi leva / short
+          <select name="exclude_leveraged_and_inverse">
+            <option value="true" selected>Sì (escludi 2x/3x e short)</option>
+            <option value="false">No</option>
+          </select>
+        </label>
+        <label>Finestra confronto Gate 2
+          <select name="evaluation_window_years">
+            <option value="5" selected>Ultimi 5 anni comuni</option>
+            <option value="10">Ultimi 10 anni comuni</option>
+            <option value="0">Tutta la serie disponibile</option>
+          </select>
+        </label>
+        <label>Ordinamento fiscale IT
+          <select name="rank_by_net_tax">
+            <option value="true" selected>Score Netto Fiscale IT</option>
+            <option value="false">Score Lordo</option>
+          </select>
+        </label>
+        <label>TER max (%)
+          <input name="max_ter_pct" type="number" step="0.01" min="0" max="3" value="0.40">
+        </label>
+        <label>AUM min (M€)
+          <input name="min_aum_eur_m" type="number" step="10" min="0" value="100">
+        </label>
+        <label>AUM/TER mancanti
+          <select name="require_verified_aum_ter">
+            <option value="false" selected>Includi con avviso "da verificare"</option>
+            <option value="true">Escludi se non verificati</option>
+          </select>
+        </label>
+        <label>Storia min (anni)
+          <input name="min_history_years" type="number" step="0.5" min="1" max="20" value="5">
+        </label>
+        <label>Max correlazione
+          <input name="max_pairwise_correlation" type="number" step="0.01" min="0" max="1" value="0.75">
+        </label>
+        <label>Max correlazione ribassi
+          <input name="max_downside_correlation" type="number" step="0.01" min="0" max="1" value="0.85">
+        </label>
+        <label>Max ETF per area
+          <input name="max_etfs_per_area" type="number" step="1" min="1" max="5" value="2">
+        </label>
+        <label>Struttura paniere
+          <select name="construction_mode">
+            <option value="core_satellite" selected>Core + Diversificatori</option>
+            <option value="free">Libera (solo score/vincoli)</option>
+          </select>
+        </label>
+        <label>Max overlap holdings
+          <input name="max_holdings_overlap" type="number" step="0.05" min="0" max="1" value="0.25">
+        </label>
+        <label>Max overlap settori
+          <input name="max_sector_overlap" type="number" step="0.05" min="0" max="1" value="0.65">
+        </label>
+        <label>Capitale iniziale (€)
+          <input name="initial_capital_eur" type="number" step="1000" min="1000" value="100000">
+        </label>
+        <label>Data as_of (opzionale)
+          <input name="as_of_date" type="date">
+        </label>
+        <button type="submit" class="primary">Esegui scouting</button>
+      </form>
+    </section>
+
+    <div id="kpiStrip" class="kpi-strip"></div>
+
+    <section id="ranking" class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">GATE 1 + GATE 2 · CLASSIFICA COMPLETA</p>
+          <h2>Tabella ordinabile per ogni metrica</h2>
+          <p id="universeSummaryNote" class="section-note"></p>
+        </div>
+        <div style="display:flex; gap:0.75rem; align-items:end; flex-wrap:wrap;">
+          <label>Cerca ISIN / Nome
+            <input id="searchFilter" type="search" maxlength="150" placeholder="es. SPDR, IE00...">
+          </label>
+          <label>Mostra stato
+            <select id="statusFilter">
+              <option value="candidates" selected>Idonei, da verificare e storia insufficiente</option>
+              <option value="needs_review">Da verificare</option>
+              <option value="eligible">Solo Idonei</option>
+              <option value="insufficient_history">Solo Storia insufficiente</option>
+              <option value="all">Tutto l’universo</option>
+              <option value="excluded">Esclusi Gate 1</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="tax-legend" aria-label="Legenda efficienza fiscale righe">
+        <span><strong>Indicatore fiscale per politica dei proventi, domicilio e replica</strong></span>
+        <span class="tax-legend-item"><span class="tax-swatch tax-swatch-high"></span>Verde: Alta (Accumulazione + domicilio/struttura efficiente)</span>
+        <span class="tax-legend-item"><span class="tax-swatch tax-swatch-medium"></span>Giallo: Media (Distribuzione efficiente oppure Accumulazione domicilio sub-ottimale)</span>
+        <span class="tax-legend-item"><span class="tax-swatch tax-swatch-low"></span>Rosso: Bassa (Distribuzione + domicilio sub-ottimale su USA/Mondo)</span>
+      </div>
+      <div class="table-wrap">
+        <table id="rankingTable">
+          <thead>
+            <tr>
+              <th class="sortable-th" data-sort="rank" data-tip="Posizione in classifica in base allo stato Gate 1 e allo Score Finale (o all'ordinamento attivo).">#</th>
+              <th class="sortable-th" data-sort="ticker" data-tip="Simbolo di borsa (es. Xetra o Borsa Italiana) utilizzato per scaricare le quotazioni e aprire il grafico.">Ticker</th>
+              <th class="sortable-th" data-sort="isin" data-tip="Codice ISIN univoco dell'ETF UCITS, denominazione del fondo e link diretto al grafico su TradingView.">ISIN / Nome / TradingView</th>
+              <th class="sortable-th" data-sort="status" data-tip="Esito del filtro statico Gate 1: Idoneo, Da verificare, Storia insufficiente oppure Escluso.">Stato Gate 1</th>
+              <th class="sortable-th" data-sort="area" data-tip="Area geografica principale dell'indice replicato dall'ETF (es. Europa, USA, Mondo).">Area</th>
+              <th class="sortable-th" data-sort="sector_label" data-tip="Settore prevalente o esposizione multisettore ricavata dai pesi settoriali del fondo.">Settore</th>
+              <th class="sortable-th" data-sort="income_policy" data-tip="Politica dei proventi: acc (accumulazione, differisce il 26% sui dividendi) o dist (distribuzione, tassata al 26% a ogni stacco).">Pol.</th>
+              <th class="sortable-th" data-sort="domicile" data-tip="Paese di domicilio fiscale dell'ETF. Su azionario USA/Mondo l'Irlanda riduce la ritenuta USA sui dividendi al 15% (vs 30% Lussemburgo).">Domicilio</th>
+              <th class="sortable-th" data-sort="ter_pct" data-tip="TER o costi correnti annui equivalenti. Il campo Audit indica la definizione e la fonte per ISIN.">TER / OCF %</th>
+              <th class="sortable-th" data-sort="aum_eur_m" data-tip="Patrimonio gestito (Assets Under Management) in milioni di euro. Un AUM più alto favorisce liquidità e continuità del fondo.">AUM M€</th>
+              <th class="sortable-th" data-sort="history_years" data-tip="Durata in anni della serie storica di mercato disponibile usata per il calcolo delle metriche.">Anni</th>
+              <th class="sortable-th" data-sort="cagr_reg" data-tip="Rendimento annuo composto stimato tramite regressione log-lineare (OLS) sul Total Return in EUR sulla finestra di confronto.">CAGR reg</th>
+              <th class="sortable-th" data-sort="net_cagr_it" data-tip="CAGR netto stimato per un investitore italiano (26% o 12,5% White List su proventi e plusvalenze + bollo 0,2% annuo) sulla stessa finestra.">CAGR Netto IT</th>
+              <th class="sortable-th" data-sort="r_squared" data-tip="Coefficiente di determinazione R² (0–1) della regressione log-lineare: più è vicino a 1, più la crescita è stata regolare e lineare.">R²</th>
+              <th class="sortable-th" data-sort="primary_score" data-tip="Score primario di linearità (CAGR reg × R²): premia rendimenti elevati solo se ottenuti con andamento regolare.">CAGR×R²</th>
+              <th class="sortable-th" data-sort="final_score" data-tip="Score lordo rettificato per instabilità rolling (3Y/5Y), penalità Ulcer/Drawdown e tie-breaker domicilio.">Score Lordo</th>
+              <th class="sortable-th" data-sort="net_final_score" data-tip="Score netto fiscale IT (CAGR Netto IT × R² rettificato per stabilità e drawdown): integra il peso fiscale reale nel ranking.">Score Netto IT</th>
+              <th class="sortable-th" data-sort="calmar" data-tip="Rapporto tra CAGR di regressione e valore assoluto del Max Drawdown: misura il rendimento per unità di perdita massima.">Calmar</th>
+              <th class="sortable-th" data-sort="sharpe" data-tip="Rendimento in eccesso rispetto al risk-free per unità di volatilità totale annua (rendimenti giornalieri annualizzati).">Sharpe</th>
+              <th class="sortable-th" data-sort="sortino" data-tip="Simile allo Sharpe, ma penalizza solo la volatilità negativa (downside deviation), ignorando le oscillazioni al rialzo.">Sortino</th>
+              <th class="sortable-th" data-sort="volatility" data-tip="Volatilità annua (%): deviazione standard dei rendimenti giornalieri annualizzata (× √252).">Volat.</th>
+              <th class="sortable-th" data-sort="max_drawdown" data-tip="Maximum Drawdown (%): perdita percentuale massima subita da un picco storico al minimo successivo prima del recupero.">MaxDD</th>
+              <th class="sortable-th" data-sort="ulcer_index" data-tip="Ulcer Index (%): misura insieme profondità e durata dei drawdown nel tempo. Più è basso, minore è lo stress di detenzione.">Ulcer</th>
+              <th class="sortable-th" data-sort="ret_5y" data-tip="Rendimento composto annualizzato (%) sugli ultimi 5 anni di serie storica Total Return in EUR.">5Y Ann.</th>
+              <th class="sortable-th" data-sort="rank_instability" data-tip="Instabilità del ranking su finestre rolling 3Y/5Y (deviazione standard della posizione normalizzata). Più è bassa, più l'ETF è costante.">Instab.</th>
+              <th class="sortable-th" data-sort="tracking_difference_pct" data-tip="Tracking Difference annua (%) rispetto al benchmark: scarto reale tra rendimento del fondo e indice (valori bassi/negativi sono migliori).">TD%</th>
+              <th data-tip="Indicatori di qualità dei dati, apertura dell'Audit Trail completo e pulsante rapido per simulare il PAC.">Qualità / Audit</th>
+            </tr>
+          </thead>
+          <tbody id="rankingBody"></tbody>
+        </table>
+      </div>
+      <div class="section-note">
+        <button type="button" id="rankingPrev" disabled>Pagina precedente</button>
+        <span id="rankingPageStatus" role="status" aria-live="polite"></span>
+        <button type="button" id="rankingNext" disabled>Pagina successiva</button>
+      </div>
+      <div id="auditDrawer" class="audit-drawer" hidden></div>
+    </section>
+
+    <section id="manual" class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CONFRONTO PERSONALIZZATO · STATO MANUALE</p>
+          <h2>Analisi manuale lista ticker / ISIN</h2>
+          <p id="manualSummaryNote" class="section-note">Inserisci uno o più ticker (es. SPPD, VHYL.MI, VWCE.DE) o ISIN separati da virgola, spazio o a capo.</p>
+        </div>
+      </div>
+      <form id="manualForm" style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:end; margin-bottom:1rem;">
+        <label style="flex:1; min-width:280px; display:flex; flex-direction:column; gap:0.25rem; font-size:0.85rem;">
+          Lista ticker o ISIN
+          <textarea id="manualTickersInput" rows="2" placeholder="es. SPPD.DE, VHYL.MI, VWCE.DE, GLDVDE.MI, IE00B979GK47" style="width:100%; padding:0.45rem; border-radius:6px;"></textarea>
+        </label>
+        <label style="display:flex; align-items:center; gap:0.35rem; font-size:0.84rem;">
+          <input id="manualRefreshCheck" type="checkbox"> Aggiorna dati live
+        </label>
+        <button type="submit" class="primary">Analizza ticker manuali</button>
+      </form>
+      <div id="manualStatus" class="section-note" style="margin-bottom:0.5rem;"></div>
+      <div class="table-wrap">
+        <table id="manualTable">
+          <thead>
+            <tr>
+              <th class="sortable-th-manual" data-sort="rank" data-tip="Posizione in classifica tra i ticker manuali inseriti, ordinati per Score Finale (o colonna selezionata).">#</th>
+              <th class="sortable-th-manual" data-sort="ticker" data-tip="Simbolo di borsa (es. Xetra o Borsa Italiana) utilizzato per scaricare le quotazioni e aprire il grafico.">Ticker</th>
+              <th class="sortable-th-manual" data-sort="isin" data-tip="Codice ISIN o token inserito manualmente, denominazione dello strumento e link diretto a TradingView.">ISIN / Nome / TradingView</th>
+              <th class="sortable-th-manual" data-sort="status" data-tip="Stato della riga: MANUALE per i titoli analizzati su richiesta diretta fuori dai filtri Gate 1.">Stato</th>
+              <th class="sortable-th-manual" data-sort="area" data-tip="Area geografica principale dell'indice replicato (se presente in anagrafica).">Area</th>
+              <th class="sortable-th-manual" data-sort="sector_label" data-tip="Settore prevalente o esposizione multisettore ricavata dai pesi settoriali del fondo.">Settore</th>
+              <th class="sortable-th-manual" data-sort="income_policy" data-tip="Politica dei proventi: acc (accumulazione, differisce il 26% sui dividendi) o dist (distribuzione, tassata al 26% a ogni stacco).">Pol.</th>
+              <th class="sortable-th-manual" data-sort="domicile" data-tip="Paese di domicilio fiscale dell'ETF. Su azionario USA/Mondo l'Irlanda riduce la ritenuta USA sui dividendi al 15%.">Domicilio</th>
+              <th class="sortable-th-manual" data-sort="ter_pct" data-tip="Total Expense Ratio annuo (%): costo corrente di gestione del fondo, già riflesso nei prezzi storici.">TER%</th>
+              <th class="sortable-th-manual" data-sort="aum_eur_m" data-tip="Patrimonio gestito (Assets Under Management) in milioni di euro.">AUM M€</th>
+              <th class="sortable-th-manual" data-sort="history_years" data-tip="Durata in anni della serie storica di mercato disponibile usata per il calcolo delle metriche.">Anni</th>
+              <th class="sortable-th-manual" data-sort="cagr_reg" data-tip="Rendimento annuo composto stimato tramite regressione log-lineare (OLS) sul Total Return in EUR.">CAGR reg</th>
+              <th class="sortable-th-manual" data-sort="r_squared" data-tip="Coefficiente di determinazione R² (0–1) della regressione log-lineare: misura la regolarità della crescita.">R²</th>
+              <th class="sortable-th-manual" data-sort="primary_score" data-tip="Score primario di linearità (CAGR reg × R²): premia rendimenti elevati solo se regolari.">CAGR×R²</th>
+              <th class="sortable-th-manual" data-sort="final_score" data-tip="Score primario rettificato per la penalità di instabilità rolling (3Y/5Y) calcolata sul pool manuale.">Score Finale</th>
+              <th class="sortable-th-manual" data-sort="calmar" data-tip="Rapporto tra CAGR di regressione e valore assoluto del Max Drawdown.">Calmar</th>
+              <th class="sortable-th-manual" data-sort="sharpe" data-tip="Rendimento in eccesso rispetto al risk-free per unità di volatilità totale annua.">Sharpe</th>
+              <th class="sortable-th-manual" data-sort="sortino" data-tip="Rendimento in eccesso per unità di volatilità negativa (downside deviation).">Sortino</th>
+              <th class="sortable-th-manual" data-sort="volatility" data-tip="Volatilità annua (%): deviazione standard dei rendimenti giornalieri annualizzata (× √252).">Volat.</th>
+              <th class="sortable-th-manual" data-sort="max_drawdown" data-tip="Maximum Drawdown (%): massima perdita percentuale da un picco storico al minimo successivo.">MaxDD</th>
+              <th class="sortable-th-manual" data-sort="ulcer_index" data-tip="Ulcer Index (%): misura profondità e durata dei drawdown nel tempo. Valori più bassi sono migliori.">Ulcer</th>
+              <th class="sortable-th-manual" data-sort="ret_5y" data-tip="Rendimento composto annualizzato (%) sugli ultimi 5 anni di serie storica Total Return in EUR.">5Y Ann.</th>
+              <th class="sortable-th-manual" data-sort="rank_instability" data-tip="Instabilità del ranking su finestre rolling 3Y/5Y. Più è bassa, più la performance relativa è stabile.">Instab.</th>
+              <th class="sortable-th-manual" data-sort="tracking_difference_pct" data-tip="Tracking Difference annua (%) rispetto al benchmark (se disponibile in anagrafica).">TD%</th>
+              <th data-tip="Indicatori di qualità dei dati e apertura dell'Audit Trail dettagliato.">Qualità / Audit</th>
+            </tr>
+          </thead>
+          <tbody id="manualBody">
+            <tr><td colspan="25" class="empty">Nessun ticker manuale analizzato. Inserisci una lista sopra e clicca “Analizza ticker manuali”.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="manualAuditDrawer" class="audit-drawer" hidden></div>
+    </section>
+
+    {% include "etf_pac_section.html" %}
+
+    <section id="basket" class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PANIERE DIVERSIFICATO PROPOSTO · PESI UGUALI</p>
+          <h2>Componenti selezionati</h2>
+          <p id="basketMeta" class="section-note"></p>
+        </div>
+        <button id="jumpBasketPacBtn" type="button" class="primary pac-basket-btn" disabled>Simula PAC su questo paniere ↓</button>
+      </div>
+      <div id="basketValidityBox" class="basket-validity-box" hidden></div>
+      <ul id="basketWarnings" class="warn-list"></ul>
+      <div class="table-wrap" style="margin-top:0.65rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>ISIN / Nome</th>
+              <th>Ruolo</th>
+              <th>Area</th>
+              <th>Pol.</th>
+              <th>Peso</th>
+              <th>TER %</th>
+              <th>CAGR Netto IT</th>
+              <th>MaxDD</th>
+            </tr>
+          </thead>
+          <tbody id="basketSummaryBody">
+            <tr><td colspan="9" class="empty">In attesa del calcolo…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="basketPacSection" class="card pac-basket-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SIMULATORE PAC · PANIERE DIVERSIFICATO (PESI UGUALI)</p>
+          <h2>Simulatore PAC · Paniere Multi-ETF</h2>
+          <p id="basketPacSubtitle" class="section-note">Simulazione indipendente sul paniere diversificato proposto sopra (pesi target uguali 1/N). Confronta il ribilanciamento tramite nuove rate (0 € di tasse anticipate) rispetto alle vendite annuali.</p>
+        </div>
+      </div>
+
+      <div id="basketPacChips" class="pac-basket-chips" hidden></div>
+
+      <form id="basketPacForm" class="pac-form-stack">
+        <fieldset class="pac-group">
+          <legend>1. Versamenti e orizzonte del paniere</legend>
+          <div class="scouting-grid">
+            <label>Importo rata (€)
+              <input name="amount_eur" type="number" min="0.01" max="1000000" step="0.01" value="400" required>
+            </label>
+            <label>Versamento iniziale (€)
+              <input name="initial_eur" type="number" min="0" max="100000000" step="0.01" value="0" required>
+            </label>
+            <label>Frequenza
+              <select name="frequency_months">
+                <option value="1">Mensile</option>
+                <option value="2">Bimestrale</option>
+                <option value="3">Trimestrale</option>
+                <option value="6">Semestrale</option>
+                <option value="12">Annuale</option>
+              </select>
+            </label>
+            <label>Durata (mesi · fino a 360)
+              <input name="months" type="number" min="12" max="360" step="1" value="120" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="pac-group">
+          <legend>2. Costi, inflazione e ipotesi di rendimento</legend>
+          <div class="scouting-grid">
+            <label>Commissione per ordine (€)
+              <input name="commission_eur" type="number" min="0" max="1000" step="0.01" value="1" required>
+            </label>
+            <label>Spread totale (punti base)
+              <input name="spread_bps" type="number" min="0" max="500" step="0.1" value="10" required>
+            </label>
+            <label>Prelievo annuo stimato (%)
+              <input name="annual_levy_pct" type="number" min="0" max="5" step="0.01" value="0.20" required>
+            </label>
+            <label>Inflazione annua stimata (%)
+              <input name="inflation_pct" type="number" min="0" max="15" step="0.1" value="2.0" required>
+            </label>
+            <label>Rendimento annuo atteso (% · opzionale)
+              <input name="annual_return_pct" type="number" min="-50" max="50" step="0.1" placeholder="Auto (5Y per ETF)">
+            </label>
+            <label>Cap prudenziale rendimento auto (%)
+              <input name="prudent_return_cap_pct" type="number" min="0" max="25" step="0.5" value="8.0">
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="pac-action-bar">
+          <button id="runBasketPacBtn" type="submit" class="primary pac-basket-btn" disabled>Simula PAC sul paniere (pesi uguali)</button>
+          <div class="pac-action-meta">
+            <p id="basketPacStatus" class="pac-status-line" role="status" aria-live="polite"></p>
+            <p class="section-note" style="margin:0;">Parametri indipendenti dal PAC su singolo ETF. L’aliquota fiscale italiana (26% o 12,5% White List) viene applicata automaticamente per ciascun ETF del paniere.</p>
+          </div>
+        </div>
+      </form>
+
+      <div id="basketPacResult" class="pac-results-stack" hidden>
+        <div class="pac-result-block">
+          <h3 class="pac-block-title">Sintesi PAC sul paniere</h3>
+          <div id="basketPacKpis" class="kpi-strip"></div>
+        </div>
+
+        <div class="pac-result-block">
+          <h3 class="pac-block-title">Confronto strategie di ribilanciamento</h3>
+          <p class="section-note" style="margin:0 0 0.65rem;">Ribilanciamento tramite nuove rate (cashflow) rispetto al ribilanciamento tramite vendite annuali.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Indicatore</th>
+                  <th>Ribilanciamento da flussi (nuove rate)</th>
+                  <th>Ribilanciamento con vendite annuali</th>
+                  <th>Differenza (Flussi vs Vendite)</th>
+                </tr>
+              </thead>
+              <tbody id="basketPacTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pac-result-block">
+          <h3 class="pac-block-title">Andamento del capitale nel paniere</h3>
+          <div id="basketPacChart" class="plot"></div>
+        </div>
+
+        <details>
+          <summary>Ipotesi PAC multi-ETF e rendimenti per singolo ETF</summary>
+          <ul id="basketPacAssumptions"></ul>
+        </details>
+      </div>
+    </section>
+
+    <details id="picDetailsSection" class="card" style="margin-top:1rem;">
+      <summary style="cursor:pointer; font-weight:600; font-size:0.96rem;">
+        Approfondimento storico: versamento unico (PIC), matrici di correlazione e dettaglio fiscale anno per anno
+      </summary>
+      <div style="margin-top:1rem;">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BACKTEST STORICO · VERSAMENTO UNICO · PESI UGUALI</p>
+            <h3>Equity line lorda vs netta liquidabile (EUR)</h3>
+          </div>
+        </div>
+        <div class="two-col">
+          <div>
+            <h4>Paniere selezionato e osservato sullo stesso storico</h4>
+            <div id="basketEquityChart" class="plot"></div>
+          </div>
+          <div>
+            <h4>Singoli ETF del paniere · Equity line (lordo vs netto)</h4>
+            <div id="individualEquityChart" class="plot"></div>
+          </div>
+        </div>
+
+        <section id="matrices" style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid rgba(148,163,184,0.2);">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">DIVERSIFICAZIONE</p>
+              <h3>Matrice di correlazione e sovrapposizione</h3>
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <h4>Correlazione giornaliera (candidati idonei)</h4>
+              <div id="corrHeatmap" class="plot"></div>
+            </div>
+            <div>
+              <h4>Sovrapposizione settori (%)</h4>
+              <div id="sectorOverlapHeatmap" class="plot"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tax" style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid rgba(148,163,184,0.2);">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">FISCALITÀ ITALIANA · VERSAMENTO UNICO</p>
+              <h3>Capitale netto liquidabile anno per anno</h3>
+            </div>
+            <p class="section-note">26% (o 12,5% White List) su distribuzioni e plusvalenze · zero compensazione minus/plus ETF · bollo 0,2% annuo</p>
+          </div>
+          <div id="taxNotes" class="section-note"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Anno</th>
+                  <th>Data</th>
+                  <th>Valore Lordo (€)</th>
+                  <th>PMC (€)</th>
+                  <th>Tax Distrib. (€)</th>
+                  <th>Tax Ribilanc. (€)</th>
+                  <th>Bollo 0,2% (€)</th>
+                  <th>Tax Latente (€)</th>
+                  <th>Minus non comp. (€)</th>
+                  <th>Netto Liquidabile (€)</th>
+                </tr>
+              </thead>
+              <tbody id="taxBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </details>
+
+    <details class="card" style="margin-top:1rem;">
+      <summary style="cursor:pointer; font-weight:600;">Manifest di riproducibilità e note provider</summary>
+      <pre id="manifestBox" style="margin-top:0.75rem; font-size:0.78rem; overflow:auto;"></pre>
+    </details>
+
+    <div id="disclaimerBar" class="disclaimer-bar"></div>
+  </main>
+  <div id="colTooltip" class="col-tooltip" role="tooltip" hidden></div>
+</body>
+</html>

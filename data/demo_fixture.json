@@ -1,0 +1,185 @@
+{
+  "fixture_version": "1.0",
+  "as_of": "2026-07-31T16:00:00Z",
+  "notice": "Tutti i valori sono sintetici e servono esclusivamente a dimostrare il funzionamento dell'applicazione.",
+  "macro": {
+    "regime": "Disinflazione con crescita moderata",
+    "classification": "deduzione del sistema su dati demo",
+    "confidence": 0.72,
+    "trend": "stabile rispetto al mese precedente",
+    "supporting": ["Inflazione core demo in rallentamento", "PMI demo sopra 50", "Curva dei rendimenti demo meno invertita"],
+    "contrary": ["Credito demo ancora restrittivo", "Produzione industriale demo debole in Europa"],
+    "indicators": [
+      {"name": "PIL reale USA a/a", "value": 2.1, "unit": "%", "trend": "stabile", "date": "2026-06-30", "kind": "dato numerico demo"},
+      {"name": "PIL reale Eurozona a/a", "value": 1.0, "unit": "%", "trend": "in aumento", "date": "2026-06-30", "kind": "dato numerico demo"},
+      {"name": "Inflazione core USA", "value": 2.7, "unit": "%", "trend": "in calo", "date": "2026-06-30", "kind": "dato numerico demo"},
+      {"name": "Inflazione core Eurozona", "value": 2.3, "unit": "%", "trend": "in calo", "date": "2026-06-30", "kind": "dato numerico demo"},
+      {"name": "Tasso ufficiale Fed", "value": 4.0, "unit": "%", "trend": "stabile", "date": "2026-07-31", "kind": "dato numerico demo"},
+      {"name": "Tasso depositi BCE", "value": 2.25, "unit": "%", "trend": "in calo", "date": "2026-07-31", "kind": "dato numerico demo"},
+      {"name": "PMI composito globale", "value": 52.1, "unit": "indice", "trend": "in aumento", "date": "2026-07-31", "kind": "dato numerico demo"},
+      {"name": "Disoccupazione USA", "value": 4.2, "unit": "%", "trend": "in aumento", "date": "2026-06-30", "kind": "dato numerico demo"},
+      {"name": "Brent", "value": 76.0, "unit": "USD/barile", "trend": "stabile", "date": "2026-07-31", "kind": "dato numerico demo"},
+      {"name": "EUR/USD", "value": 1.09, "unit": "cambio", "trend": "stabile", "date": "2026-07-31", "kind": "dato numerico demo"},
+      {"name": "Volatilità azionaria", "value": 17.5, "unit": "indice", "trend": "in calo", "date": "2026-07-31", "kind": "dato numerico demo"}
+    ]
+  },
+  "geopolitical_risks": [
+    {"area": "Europa orientale", "level": "alto", "event": "Tensioni e sanzioni", "affected": ["Energia", "Industriali"], "kind": "scenario demo"},
+    {"area": "Medio Oriente", "level": "alto", "event": "Rischio rotte marittime", "affected": ["Energia", "Beni di consumo"], "kind": "scenario demo"},
+    {"area": "USA-Cina", "level": "medio", "event": "Restrizioni tecnologiche", "affected": ["Tecnologia", "Industriali"], "kind": "scenario demo"},
+    {"area": "Europa-USA", "level": "medio", "event": "Divergenza regolatoria", "affected": ["Finanziari", "Tecnologia"], "kind": "scenario demo"}
+  ],
+  "sectors": [
+    {
+      "id": "industrials", "name": "Industriali", "industry": "Automazione e infrastrutture", "base_confidence": 0.83, "expected_source_count": 3,
+      "components": {"macro_fit": 78, "policy": 88, "geopolitics_commodities": 62, "earnings": 77, "valuation": 58, "momentum": 74, "news": 80},
+      "trend": [68, 70, 71, 73, 75, 76],
+      "drivers": ["Incentivi infrastrutturali demo", "Portafogli ordini demo resilienti", "Automazione industriale"],
+      "risks": ["Rallentamento degli investimenti", "Aumento dei costi degli input", "Ritardi nei progetti pubblici"],
+      "favorable_scenario": "Crescita moderata e spesa infrastrutturale sostengono ordini e margini.",
+      "adverse_scenario": "Recessione e taglio degli investimenti comprimono volumi e pricing.",
+      "monitor": ["PMI manifatturiero", "Capex", "Portafoglio ordini"],
+      "sources": ["src-policy-demo", "src-macro-demo", "src-earnings-demo"]
+    },
+    {
+      "id": "technology", "name": "Tecnologia", "industry": "Software e semiconduttori", "base_confidence": 0.78, "expected_source_count": 3,
+      "components": {"macro_fit": 76, "policy": 70, "geopolitics_commodities": 55, "earnings": 86, "valuation": 42, "momentum": 82, "news": 85},
+      "trend": [64, 67, 70, 72, 74, 75],
+      "drivers": ["Domanda infrastruttura AI demo", "Crescita ricavi ricorrenti", "Revisione utili positiva demo"],
+      "risks": ["Valutazioni elevate", "Restrizioni export", "Concentrazione clienti"],
+      "favorable_scenario": "La crescita degli investimenti digitali supera la compressione dei multipli.",
+      "adverse_scenario": "Restrizioni commerciali e capex deludente causano de-rating.",
+      "monitor": ["Capex cloud", "Book-to-bill semiconduttori", "Revisioni EPS"],
+      "sources": ["src-earnings-demo", "src-trade-demo", "src-market-demo"]
+    },
+    {
+      "id": "healthcare", "name": "Salute", "industry": "Farmaceutica e dispositivi", "base_confidence": 0.75, "expected_source_count": 3,
+      "components": {"macro_fit": 72, "policy": 56, "geopolitics_commodities": 72, "earnings": 67, "valuation": 65, "momentum": 58, "news": 62},
+      "trend": [66, 65, 67, 66, 67, 66],
+      "drivers": ["Domanda difensiva", "Pipeline prodotti demo", "Generazione di cassa"],
+      "risks": ["Regolamentazione prezzi", "Scadenze brevettuali", "Rischio clinico"],
+      "favorable_scenario": "Nuovi prodotti compensano le scadenze e sostengono i margini.",
+      "adverse_scenario": "Pressione sui prezzi e trial negativi riducono le attese.",
+      "monitor": ["Decisioni regolatorie", "Dati clinici", "Pricing"],
+      "sources": ["src-reg-demo", "src-earnings-demo", "src-market-demo"]
+    },
+    {
+      "id": "financials", "name": "Finanziari", "industry": "Banche e assicurazioni", "base_confidence": 0.7, "expected_source_count": 3,
+      "components": {"macro_fit": 61, "policy": 58, "geopolitics_commodities": 60, "earnings": 64, "valuation": 73, "momentum": 60, "news": 55},
+      "trend": [65, 64, 63, 62, 62, 62],
+      "drivers": ["Valutazioni contenute demo", "Qualità attivi stabile demo", "Ricavi commissionali"],
+      "risks": ["Compressione margine d'interesse", "Deterioramento credito", "Requisiti patrimoniali"],
+      "favorable_scenario": "Soft landing limita le perdite su crediti e sostiene i volumi.",
+      "adverse_scenario": "Tagli rapidi dei tassi e recessione comprimono margini e capitale.",
+      "monitor": ["NPL", "Margine d'interesse", "Curva dei rendimenti"],
+      "sources": ["src-macro-demo", "src-reg-demo", "src-earnings-demo"]
+    },
+    {
+      "id": "energy", "name": "Energia", "industry": "Oil, gas e servizi", "base_confidence": 0.67, "expected_source_count": 3,
+      "components": {"macro_fit": 52, "policy": 43, "geopolitics_commodities": 69, "earnings": 49, "valuation": 76, "momentum": 45, "news": 58},
+      "trend": [62, 59, 57, 56, 55, 55],
+      "drivers": ["Disciplina del capitale demo", "Valutazioni moderate", "Rischio offerta"],
+      "risks": ["Calo del greggio", "Tassazione extra-profitti", "Transizione energetica"],
+      "favorable_scenario": "Vincoli all'offerta mantengono prezzi e flussi di cassa elevati.",
+      "adverse_scenario": "Domanda debole e aumento offerta comprimono prezzi e utili.",
+      "monitor": ["Brent", "Scorte", "Decisioni OPEC+"],
+      "sources": ["src-commodity-demo", "src-policy-demo"]
+    },
+    {
+      "id": "consumer", "name": "Beni discrezionali", "industry": "Retail e automotive", "base_confidence": 0.61, "expected_source_count": 3,
+      "components": {"macro_fit": 48, "policy": 48, "geopolitics_commodities": 45, "earnings": 44, "valuation": 61, "momentum": 40, "news": 42},
+      "trend": [58, 56, 54, 52, 50, 48],
+      "drivers": ["Salari reali demo in recupero", "Possibile calo dei tassi"],
+      "risks": ["Debolezza consumi", "Dazi", "Credito al consumo più caro"],
+      "favorable_scenario": "Disinflazione e salari reali sostengono la spesa.",
+      "adverse_scenario": "Occupazione debole e dazi erodono domanda e margini.",
+      "monitor": ["Vendite al dettaglio", "Fiducia consumatori", "Tassi credito"],
+      "sources": ["src-macro-demo", "src-trade-demo"]
+    },
+    {
+      "id": "utilities", "name": "Utility", "industry": "Elettricità e reti", "base_confidence": 0.58, "expected_source_count": 3,
+      "components": {"macro_fit": 55, "policy": 62, "geopolitics_commodities": 40, "earnings": 50, "valuation": 46, "momentum": 43, "news": 48},
+      "trend": [55, 54, 53, 51, 50, 50],
+      "drivers": ["Investimenti nelle reti", "Ricavi regolati"],
+      "risks": ["Leva elevata", "Tassi reali", "Rischio regolatorio"],
+      "favorable_scenario": "Tagli dei tassi riducono il costo del capitale.",
+      "adverse_scenario": "Rendimenti obbligazionari elevati e capex pesano sui bilanci.",
+      "monitor": ["Rendimenti reali", "WACC regolatorio", "Debito netto"],
+      "sources": ["src-policy-demo"]
+    }
+  ],
+  "stocks": [
+    {
+      "company": "Europa Automation Demo", "ticker": "EAD", "exchange": "XETRA", "sector_id": "industrials", "industry": "Automazione", "price": 84.2, "price_date": "2026-07-31", "market_cap_m": 18400, "daily_liquidity_m": 31.2,
+      "base_confidence": 0.8, "expected_source_count": 3, "components": {"quality": 86, "growth": 78, "valuation": 62, "catalysts": 82, "moat": 84, "momentum": 74},
+      "penalties": [], "missing_data": [], "thesis": "La crescita dell'automazione e un portafoglio ordini diversificato potrebbero sostenere ricavi e margini.",
+      "evidence": ["Margine operativo demo in espansione", "Book-to-bill demo superiore a 1", "Leva demo contenuta"],
+      "risks": ["Ciclo manifatturiero debole", "Valuta", "Concorrenza asiatica"],
+      "scenarios": {"base": {"probability": 55, "text": "Crescita moderata e margini stabili"}, "positive": {"probability": 25, "text": "Accelerazione degli ordini"}, "negative": {"probability": 20, "text": "Recessione industriale"}},
+      "catalysts": [{"event": "Aggiornamento ordini demo", "expected_date": "2026-10-20"}], "invalidation": ["Book-to-bill sotto 0,9 per due trimestri", "Leva netta oltre 2,5x"], "data_to_update": ["Risultati trimestrali", "PMI"], "sources": ["src-company-demo", "src-earnings-demo", "src-market-demo"]
+    },
+    {
+      "company": "Atlantic Infrastructure Demo", "ticker": "AID", "exchange": "NYSE", "sector_id": "industrials", "industry": "Infrastrutture", "price": 56.4, "price_date": "2026-07-31", "market_cap_m": 9200, "daily_liquidity_m": 22.5,
+      "base_confidence": 0.74, "expected_source_count": 3, "components": {"quality": 76, "growth": 80, "valuation": 68, "catalysts": 85, "moat": 70, "momentum": 71},
+      "penalties": [{"reason": "dipendenza da contratti pubblici", "points": 4}], "missing_data": [], "thesis": "La spesa infrastrutturale demo può alimentare un backlog pluriennale, con rischio esecutivo rilevante.",
+      "evidence": ["Backlog demo in crescita", "Copertura interessi demo adeguata", "Contratti pluriennali demo"], "risks": ["Ritardi autorizzativi", "Inflazione dei costi", "Concentrazione cliente pubblico"],
+      "scenarios": {"base": {"probability": 50, "text": "Esecuzione in linea"}, "positive": {"probability": 30, "text": "Nuovi contratti"}, "negative": {"probability": 20, "text": "Slittamenti e penali"}},
+      "catalysts": [{"event": "Gara pubblica demo", "expected_date": "2026-11-15"}], "invalidation": ["Riduzione backlog oltre 15%", "Free cash flow negativo per tre trimestri"], "data_to_update": ["Backlog", "Capex pubblico"], "sources": ["src-company-demo", "src-policy-demo", "src-market-demo"]
+    },
+    {
+      "company": "Nordic Motion Demo", "ticker": "NMD", "exchange": "STO", "sector_id": "industrials", "industry": "Componentistica", "price": 31.8, "price_date": "2026-07-31", "market_cap_m": 3100, "daily_liquidity_m": 4.7,
+      "base_confidence": 0.62, "expected_source_count": 3, "components": {"quality": 72, "growth": 68, "valuation": 74, "catalysts": 60, "moat": 65, "momentum": 69},
+      "penalties": [{"reason": "volatilità elevata", "points": 5}], "missing_data": ["insider trading"], "thesis": "Il recupero dei volumi demo e la valutazione relativa potrebbero offrire leva operativa.",
+      "evidence": ["Valutazione demo sotto la mediana peer", "Capitale circolante demo in normalizzazione"], "risks": ["Bassa liquidità relativa", "Volatilità", "Domanda ciclica"],
+      "scenarios": {"base": {"probability": 50, "text": "Recupero graduale"}, "positive": {"probability": 20, "text": "Forte leva operativa"}, "negative": {"probability": 30, "text": "Volumi ancora deboli"}},
+      "catalysts": [{"event": "Capital markets day demo", "expected_date": "2026-12-03"}], "invalidation": ["Margine lordo sotto 25%"], "data_to_update": ["Volumi", "Insider trading"], "sources": ["src-company-demo", "src-market-demo"]
+    },
+    {
+      "company": "Cloud Fabric Demo", "ticker": "CFD", "exchange": "NASDAQ", "sector_id": "technology", "industry": "Software", "price": 126.7, "price_date": "2026-07-31", "market_cap_m": 41800, "daily_liquidity_m": 96.1,
+      "base_confidence": 0.81, "expected_source_count": 3, "components": {"quality": 88, "growth": 91, "valuation": 44, "catalysts": 84, "moat": 86, "momentum": 87},
+      "penalties": [{"reason": "valutazione estrema", "points": 8}], "missing_data": [], "thesis": "Ricavi ricorrenti e domanda cloud demo sostengono la crescita, ma il multiplo incorpora aspettative elevate.",
+      "evidence": ["Retention demo elevata", "FCF margin demo in aumento", "Revisioni ricavi demo positive"], "risks": ["De-rating", "Concorrenza", "Rallentamento cloud"],
+      "scenarios": {"base": {"probability": 50, "text": "Crescita sopra mercato"}, "positive": {"probability": 25, "text": "Accelerazione AI"}, "negative": {"probability": 25, "text": "Compressione multipli"}},
+      "catalysts": [{"event": "Conferenza prodotti demo", "expected_date": "2026-09-18"}], "invalidation": ["Net retention sotto 105%", "Crescita ricavi sotto 12%"], "data_to_update": ["ARR", "Retention", "FCF"], "sources": ["src-company-demo", "src-earnings-demo", "src-market-demo"]
+    },
+    {
+      "company": "Euro Silicon Demo", "ticker": "ESD", "exchange": "Euronext", "sector_id": "technology", "industry": "Semiconduttori", "price": 67.5, "price_date": "2026-07-31", "market_cap_m": 26700, "daily_liquidity_m": 54.8,
+      "base_confidence": 0.76, "expected_source_count": 3, "components": {"quality": 80, "growth": 84, "valuation": 57, "catalysts": 78, "moat": 82, "momentum": 79},
+      "penalties": [{"reason": "rischio geopolitico", "points": 6}], "missing_data": [], "thesis": "La domanda per chip industriali demo può beneficiare del ciclo di automazione, controbilanciata da export control.",
+      "evidence": ["Mix prodotti demo favorevole", "R&D demo elevata", "Capacità prenotata demo"], "risks": ["Export control", "Ciclo scorte", "Concentrazione foundry"],
+      "scenarios": {"base": {"probability": 50, "text": "Normalizzazione scorte"}, "positive": {"probability": 30, "text": "Domanda AI/edge"}, "negative": {"probability": 20, "text": "Nuove restrizioni"}},
+      "catalysts": [{"event": "Lancio chip demo", "expected_date": "2027-01-12"}], "invalidation": ["Scorte oltre 180 giorni", "Riduzione guidance oltre 10%"], "data_to_update": ["Inventari", "Export control"], "sources": ["src-company-demo", "src-trade-demo", "src-market-demo"]
+    },
+    {
+      "company": "Medica Devices Demo", "ticker": "MDD", "exchange": "NYSE", "sector_id": "healthcare", "industry": "Dispositivi medici", "price": 49.1, "price_date": "2026-07-31", "market_cap_m": 12100, "daily_liquidity_m": 28.0,
+      "base_confidence": 0.72, "expected_source_count": 3, "components": {"quality": 82, "growth": 72, "valuation": 66, "catalysts": 70, "moat": 78, "momentum": 62},
+      "penalties": [{"reason": "rischio regolatorio", "points": 3}], "missing_data": [], "thesis": "Una nuova piattaforma demo e ricavi ricorrenti da consumabili potrebbero sostenere margini resilienti.",
+      "evidence": ["Base installata demo crescente", "ROIC demo sopra peer", "Leva demo bassa"], "risks": ["Ritardo autorizzativo", "Richiamo prodotto", "Pressione rimborsi"],
+      "scenarios": {"base": {"probability": 55, "text": "Adozione graduale"}, "positive": {"probability": 20, "text": "Adozione rapida"}, "negative": {"probability": 25, "text": "Ritardo regolatorio"}},
+      "catalysts": [{"event": "Decisione regolatoria demo", "expected_date": "2026-10-30"}], "invalidation": ["Mancata approvazione", "Richiamo di classe elevata"], "data_to_update": ["Iter regolatorio", "Volumi procedure"], "sources": ["src-company-demo", "src-reg-demo", "src-market-demo"]
+    }
+  ],
+  "news": [
+    {"event_id": "demo-policy-001", "title": "Piano infrastrutturale dimostrativo", "source": "Fonte istituzionale demo", "url": "https://example.com/demo/infrastructure", "author": "Redazione demo", "published_at": "2026-07-25T09:00:00Z", "event_at": "2026-07-24T12:00:00Z", "acquired_at": "2026-07-31T16:00:00Z", "companies": ["Atlantic Infrastructure Demo"], "sectors": ["Industriali"], "countries": ["USA"], "category": "incentivi pubblici", "summary": "Scenario sintetico di incremento della spesa infrastrutturale.", "sentiment": 0.7, "relevance": 0.86, "source_reliability": 0.9, "kind": "notizia demo"},
+    {"event_id": "demo-policy-001", "title": "Ripubblicazione del piano infrastrutturale demo", "source": "Aggregatore demo", "url": "https://example.org/demo/republication", "author": null, "published_at": "2026-07-26T08:00:00Z", "event_at": "2026-07-24T12:00:00Z", "acquired_at": "2026-07-31T16:00:00Z", "companies": [], "sectors": ["Industriali"], "countries": ["USA"], "category": "incentivi pubblici", "summary": "Duplicato intenzionale per testare la deduplica.", "sentiment": 0.7, "relevance": 0.75, "source_reliability": 0.5, "kind": "notizia demo"},
+    {"event_id": "demo-tech-002", "title": "Revisione ordini cloud dimostrativa", "source": "Comunicato societario demo", "url": "https://example.com/demo/cloud", "author": "IR demo", "published_at": "2026-07-29T14:00:00Z", "event_at": "2026-07-29T14:00:00Z", "acquired_at": "2026-07-31T16:00:00Z", "companies": ["Cloud Fabric Demo"], "sectors": ["Tecnologia"], "countries": ["USA"], "category": "guidance", "summary": "Scenario sintetico di revisione al rialzo degli ordini.", "sentiment": 0.6, "relevance": 0.8, "source_reliability": 0.85, "kind": "notizia demo"},
+    {"event_id": "demo-trade-003", "title": "Ipotesi di nuove restrizioni export demo", "source": "Fonte governativa demo", "url": "https://example.com/demo/export", "author": null, "published_at": "2026-07-28T10:00:00Z", "event_at": "2026-07-27T18:00:00Z", "acquired_at": "2026-07-31T16:00:00Z", "companies": ["Euro Silicon Demo"], "sectors": ["Tecnologia"], "countries": ["USA", "Cina"], "category": "dazi e commercio internazionale", "summary": "Scenario sintetico di restrizioni all'export tecnologico.", "sentiment": -0.7, "relevance": 0.82, "source_reliability": 0.85, "kind": "notizia demo"}
+  ],
+  "sources": [
+    {"id": "src-macro-demo", "name": "Fixture macro sintetica", "url": "https://example.com/demo/macro", "published_at": "2026-07-31T16:00:00Z", "accessed_at": "2026-07-31T16:00:00Z", "source_type": "demo", "demo": true},
+    {"id": "src-policy-demo", "name": "Fixture politica industriale sintetica", "url": "https://example.com/demo/policy", "published_at": "2026-07-25T09:00:00Z", "accessed_at": "2026-07-31T16:00:00Z", "source_type": "demo", "demo": true},
+    {"id": "src-earnings-demo", "name": "Fixture utili e revisioni sintetica", "url": "https://example.com/demo/earnings", "published_at": "2026-07-30T16:00:00Z", "accessed_at": "2026-07-31T16:00:00Z", "source_type": "demo", "demo": true},
+    {"id": "src-market-demo", "name": "Fixture mercato sintetica", "url": "https://example.com/demo/market", "published_at": "2026-07-31T16:00:00Z", "accessed_at": "2026-07-31T16:00:00Z", "source_type": "demo", "demo": true},
+    {"id": "src-trade-demo", "name": "Fixture commercio sintetica", "url": "https://example.com/demo/trade", "published_at": "2026-07-28T10:00:00Z", "accessed_at": "2026-07-31T16:00:00Z", "source_type": "demo", "demo": true},
+    {"id": "src-reg-demo", "name": "Fixture regolamentazione sintetica", "url": "https://example.com/demo/regulation", "published_at": "2026-07-27T10:00:00Z", "accessed_at": "2026-07-31T16:00:00Z", "source_type": "demo", "demo": true},
+    {"id": "src-commodity-demo", "name": "Fixture commodity sintetica", "url": "https://example.com/demo/commodities", "published_at": "2026-07-31T16:00:00Z", "accessed_at": "2026-07-31T16:00:00Z", "source_type": "demo", "demo": true},
+    {"id": "src-company-demo", "name": "Fixture dati societari sintetica", "url": "https://example.com/demo/company", "published_at": "2026-07-30T16:00:00Z", "accessed_at": "2026-07-31T16:00:00Z", "source_type": "demo", "demo": true}
+  ],
+  "quality": {
+    "completeness": 0.78,
+    "freshness": 0.9,
+    "source_quality": 0.0,
+    "note": "Le metriche descrivono la completezza della fixture, non l'affidabilità per uso finanziario. Tutte le fonti sono dimostrative.",
+    "missing": ["Dati insider completi", "Serie storiche point-in-time", "Delisting storici", "Consensus live", "Calendario economico live"]
+  }
+}

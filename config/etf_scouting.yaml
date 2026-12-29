@@ -1,0 +1,83 @@
+# Configurazione riproducibile del motore di scouting ETF UCITS
+# Nessun ordine di compravendita: solo analisi quantitativa informativa.
+
+reproducibility:
+  config_version: "1.2.0"
+  seed: 42
+  as_of_date: null # YYYY-MM-DD opzionale; null = ultima data di mercato disponibile
+
+data:
+  primary_source: "ibkr" # Prima IBKR TWS/Gateway
+  fallback_sources:
+    - "yahoo_finance"    # Fallback automatico con adjclose (TR) e dividendi
+  history_years: 10
+  enrich_fund_metadata: true # Incrocia AUM e costi per ISIN con iShares, ETFMCap, Amundi e State Street
+  cache_ttl_seconds: 86400
+  ibkr_timeout_seconds: 45.0
+  allow_stale_cache_on_error: true
+
+gate1:
+  asset_class: "equity" # "equity" | "bond" | "money_market" | "commodity" | "all"
+  strategy: null # null/"any" = tutte le strategie coerenti; "dividend" per filtro dividendi
+  exposure_tier: "core_and_dividend" # "core_broad" | "core_and_dividend" | "dividend_quality" | "low_vol" | "sector_thematic" | "all"
+  areas:
+    - "Europa"
+    - "USA"
+    - "Mondo"
+  require_eur_hedged_for_non_eurozone: false
+  income_policy: "acc" # Default orientato al compounding fiscale: "acc" | "dist" | "both"
+  preferred_domicile: "Ireland"
+  domicile_mode: "preference" # "preference" | "required"
+  min_aum_eur_m: 100.0
+  max_ter_pct: 0.40
+  preferred_replication: "physical"
+  replication_mode: "preference" # "preference" | "required"
+  allowed_exchanges:
+    - "Borsa Italiana"
+    - "Xetra"
+  min_history_years: 5.0
+  exclude_leveraged_and_inverse: true # Esclude ETF a leva (2x/3x) e short/inversi
+  exclude_option_income: true         # Esclude strategie covered call / premium income dal core lungo termine
+  allow_active_etfs: true
+
+gate2:
+  risk_free_rate_annual: 0.0 # Fallback se feed BCE non disponibile
+  use_ecb_risk_free_rate: true # Tasso depositi BCE via Financial Modules Hub
+  trading_days_per_year: 252
+  evaluation_window_years: 5 # Finestra comune di confronto (anni) per evitare bias 5Y vs 10Y
+  rolling_windows_years:
+    - 3
+    - 5
+  rolling_step_months: 3
+  stability_penalty_weight: 0.15 # Penalità su dispersione normalizzata del ranking rolling
+  drawdown_penalty_weight: 0.25  # Penalità su Ulcer Index / drawdown per favorire serenità di lungo termine
+  domicile_preference_tiebreak: 0.0001
+  rank_by_net_tax: true          # Ordina e seleziona il paniere in base allo score netto fiscale IT
+
+basket:
+  min_etfs: 4
+  max_etfs: 5
+  max_pairwise_correlation: 0.75
+  max_downside_correlation: 0.85
+  max_holdings_overlap: 0.25
+  max_sector_overlap: 0.65
+  max_etfs_per_area: 2
+  construction_mode: "core_satellite" # "core_satellite" (Core + Diversificatori/Difensivi) | "free"
+  correlation_penalty_weight: 0.025   # Penalità continua sulla correlazione media nel punteggio di portafoglio
+  downside_correlation_penalty_weight: 0.020 # Penalità aggiuntiva sulla correlazione nei giorni di ribasso
+  rebalance_hysteresis_pct: 0.005     # Soglia anti-rotazione (+0,50% score) per mantenere il paniere se il macro non cambia
+  holdings_overlap_mode: "observed" # "observed" sulle top holdings note | "upper_bound" conservativo su copertura parziale
+  missing_overlap_policy: "proxy_fallback" # Usa correlazione + benchmark/area/settore quando holdings non sono pubblicate
+  allow_relaxed_fallback: true      # Se nessun paniere soddisfa tutti i vincoli, propone il miglior compromesso con avvisi
+  include_insufficient_history: false
+  rebalance_frequency: "annual"
+  initial_capital_eur: 100000.0
+
+tax_italy:
+  enabled: true
+  capital_gains_tax_rate: 0.26
+  distribution_tax_rate: 0.26
+  white_list_tax_rate: 0.125 # Aliquota agevolata 12,5% per titoli di Stato White List
+  stamp_duty_rate: 0.002 # 0,2% annuo sul valore di fine anno
+  allow_etf_loss_offset: false # Vincolo normativo italiano: plusvalenze ETF non compensano minusvalenze ETF
+  reinvest_net_distributions: true
